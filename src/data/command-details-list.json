@@ -1,0 +1,712 @@
+{
+    "commandDetailsForTraveaux": [
+        {
+            "cdOrd": 1,
+            "cd": "301",
+            "nameKo": "Civil engineering",
+            "Id": 2851,
+            "nameAr": "هندسة مدنية",
+            "nameFr": "Génie Civil",
+            "name": "Civil engineering"
+        },
+        {
+            "cdOrd": 2,
+            "cd": "302",
+            "nameKo": "Special foundation",
+            "Id": 2852,
+            "nameAr": "أسس خاصة",
+            "nameFr": "Fondation Spéciale",
+            "name": "Special foundation"
+        },
+        {
+            "cdOrd": 3,
+            "cd": "303",
+            "nameKo": "Electricity",
+            "Id": 2853,
+            "nameAr": "كهرباء",
+            "nameFr": "Electricité",
+            "name": "Electricity"
+        },
+        {
+            "cdOrd": 4,
+            "cd": "304",
+            "nameKo": "Snitary  installations",
+            "Id": 2854,
+            "nameAr": "مواد صحية",
+            "nameFr": "Equipements sanitaires",
+            "name": "Snitary  installations"
+        },
+        {
+            "cdOrd": 5,
+            "cd": "305",
+            "nameKo": "Air conditioning",
+            "Id": 2855,
+            "nameAr": "تكييف",
+            "nameFr": "Climatisation",
+            "name": "Air conditioning"
+        },
+        {
+            "cdOrd": 6,
+            "cd": "306",
+            "nameKo": "Securite incendie",
+            "Id": 2856,
+            "nameAr": "الوقاية من الحرائق",
+            "nameFr": "Sécurité incendie",
+            "name": "Securite incendie"
+        },
+        {
+            "cdOrd": 7,
+            "cd": "307",
+            "nameKo": "Paint and glaze",
+            "Id": 2857,
+            "nameAr": "دهن وبلور",
+            "nameFr": "Peinture et vitrerie",
+            "name": "Paint and glaze"
+        },
+        {
+            "cdOrd": 8,
+            "cd": "308",
+            "nameKo": "Etancheity",
+            "Id": 2858,
+            "nameAr": "عزل",
+            "nameFr": "Etanchéité",
+            "name": "Etancheity"
+        },
+        {
+            "cdOrd": 9,
+            "cd": "309",
+            "nameKo": "Carpentry",
+            "Id": 2859,
+            "nameAr": "نجارة",
+            "nameFr": "Menuiserie",
+            "name": "Carpentry"
+        },
+        {
+            "cdOrd": 10,
+            "cd": "310",
+            "nameKo": "Aluminium carpentery",
+            "Id": 2860,
+            "nameAr": "نجارة أليمنيوم",
+            "nameFr": "Menuiserie aluminium",
+            "name": "Aluminium carpentery"
+        },
+        {
+            "cdOrd": 11,
+            "cd": "311",
+            "nameKo": "Metallic framework",
+            "Id": 2861,
+            "nameAr": "الهياكل المعدنية",
+            "nameFr": "Charpente métallique",
+            "name": "Metallic framework"
+        },
+        {
+            "cdOrd": 12,
+            "cd": "312",
+            "nameKo": "Insulation",
+            "Id": 2862,
+            "nameAr": "عزل",
+            "nameFr": "Isolation",
+            "name": "Insulation"
+        },
+        {
+            "cdOrd": 13,
+            "cd": "313",
+            "nameKo": "Kitchens",
+            "Id": 2863,
+            "nameAr": "مطبخ",
+            "nameFr": "Cuisine",
+            "name": "Kitchens"
+        },
+        {
+            "cdOrd": 14,
+            "cd": "314",
+            "nameKo": "Lift",
+            "Id": 2864,
+            "nameAr": "مصعد",
+            "nameFr": "Ascenseur",
+            "name": "Lift"
+        },
+        {
+            "cdOrd": 15,
+            "cd": "315",
+            "nameKo": "Earthmoving",
+            "Id": 2865,
+            "nameAr": "تتريب",
+            "nameFr": "Terrassement",
+            "name": "Earthmoving"
+        },
+        {
+            "cdOrd": 16,
+            "cd": "316",
+            "nameKo": "Cladding of roads",
+            "Id": 2866,
+            "nameAr": "تغليف طرقات",
+            "nameFr": "Revêtement routier",
+            "name": "Cladding of roads"
+        },
+        {
+            "cdOrd": 17,
+            "cd": "317",
+            "nameKo": "Traffic lights",
+            "Id": 2867,
+            "nameAr": "تشوير",
+            "nameFr": "Signalisation",
+            "name": "Traffic lights"
+        },
+        {
+            "cdOrd": 18,
+            "cd": "318",
+            "nameKo": "Bridges",
+            "Id": 2868,
+            "nameAr": "منشأة فنية",
+            "nameFr": "Ouvrage d\u2019art",
+            "name": "Bridges"
+        },
+        {
+            "cdOrd": 19,
+            "cd": "319",
+            "nameKo": "Roads and different networks",
+            "Id": 2869,
+            "nameAr": "شبكات وطرقات مختلفة",
+            "nameFr": "VRD",
+            "name": "Roads and different networks"
+        },
+        {
+            "cdOrd": 20,
+            "cd": "320",
+            "nameKo": "Carrier",
+            "Id": 2870,
+            "nameAr": "مقطع",
+            "nameFr": "Carrières",
+            "name": "Carrier"
+        },
+        {
+            "cdOrd": 21,
+            "cd": "321",
+            "nameKo": "Piping",
+            "Id": 2871,
+            "nameAr": "مد قنوات",
+            "nameFr": "Pose de canalisation",
+            "name": "Piping"
+        },
+        {
+            "cdOrd": 22,
+            "cd": "322",
+            "nameKo": "Hydrolic constructions",
+            "Id": 2872,
+            "nameAr": "منشأة مائية",
+            "nameFr": "Ouvrages hydrauliques",
+            "name": "Hydrolic constructions"
+        },
+        {
+            "cdOrd": 23,
+            "cd": "323",
+            "nameKo": "Sea works",
+            "Id": 2873,
+            "nameAr": "أشغال بحرية",
+            "nameFr": "Travaux maritimes",
+            "name": "Sea works"
+        },
+        {
+            "cdOrd": 24,
+            "cd": "324",
+            "nameKo": "Geologic drilling",
+            "Id": 2874,
+            "nameAr": "حفر جيولوجي",
+            "nameFr": "Sondages géologiques",
+            "name": "Geologic drilling"
+        },
+        {
+            "cdOrd": 25,
+            "cd": "325",
+            "nameKo": "Hydrologic drilling",
+            "Id": 2875,
+            "nameAr": "التنقيب المائي",
+            "nameFr": "Forages hydrauliques",
+            "name": "Hydrologic drilling"
+        },
+        {
+            "cdOrd": 26,
+            "cd": "326",
+            "nameKo": "Terminals telecommunication installation",
+            "Id": 2876,
+            "nameAr": "تركيب وصيانة أطراف إتصالية",
+            "nameFr": "Installation et maintenance des terminaux de télécommunication",
+            "name": "Terminals telecommunication installation"
+        },
+        {
+            "cdOrd": 27,
+            "cd": "327",
+            "nameKo": "Networks realization",
+            "Id": 2877,
+            "nameAr": "إنجاز شبكات إتصالات",
+            "nameFr": "Réalisation des réseaux de télécommunication",
+            "name": "Networks realization"
+        },
+        {
+            "cdOrd": 28,
+            "cd": "328",
+            "nameKo": "Mountain lake",
+            "Id": 2878,
+            "nameAr": "بحيرة جبلية",
+            "nameFr": "Lac collinaire",
+            "name": "Mountain lake"
+        },
+        {
+            "cdOrd": 29,
+            "cd": "329",
+            "nameKo": "Renovation works",
+            "Id": 2879,
+            "nameAr": "أشغال تهيئة",
+            "nameFr": "Travaux de réhabilitation",
+            "name": "Renovation works"
+        },
+        {
+            "cdOrd": 30,
+            "cd": "330",
+            "nameKo": "Various works",
+            "Id": 2880,
+            "nameAr": "أشغال أخرى",
+            "nameFr": "Autres travaux",
+            "name": "Various works"
+        }
+    ],
+    "commandDetailsForGoods": [
+        {
+            "cdOrd": 31,
+            "cd": "101",
+            "nameKo": "Supplies",
+            "Id": 2823,
+            "nameAr": "التزود بمواد",
+            "nameFr": "Fournitures des biens",
+            "name": "Supplies"
+        },
+        {
+            "cdOrd": 32,
+            "cd": "102",
+            "nameKo": "Office supplies",
+            "Id": 2824,
+            "nameAr": "مواد مكتبية",
+            "nameFr": "Fournitures de bureau",
+            "name": "Office supplies"
+        },
+        {
+            "cdOrd": 33,
+            "cd": "103",
+            "nameKo": "Clothes",
+            "Id": 2825,
+            "nameAr": "إكساء",
+            "nameFr": "Habillement",
+            "name": "Clothes"
+        },
+        {
+            "cdOrd": 34,
+            "cd": "104",
+            "nameKo": "Food",
+            "Id": 2826,
+            "nameAr": "تغذية",
+            "nameFr": "Nourriture",
+            "name": "Food"
+        },
+        {
+            "cdOrd": 35,
+            "cd": "105",
+            "nameKo": "Upkeep supplies",
+            "Id": 2827,
+            "nameAr": "مواد تنظيف",
+            "nameFr": "Produits d\u2019entretien",
+            "name": "Upkeep supplies"
+        },
+        {
+            "cdOrd": 36,
+            "cd": "106",
+            "nameKo": "Agricultural supplies",
+            "Id": 2828,
+            "nameAr": "مواد فلاحية",
+            "nameFr": "Fournitures agricoles",
+            "name": "Agricultural supplies"
+        },
+        {
+            "cdOrd": 37,
+            "cd": "107",
+            "nameKo": "Computers supplies",
+            "Id": 2829,
+            "nameAr": "مواد إستهلاكية إعلامية",
+            "nameFr": "Consommables informatiques",
+            "name": "Computers supplies"
+        },
+        {
+            "cdOrd": 38,
+            "cd": "108",
+            "nameKo": "Building site materials",
+            "Id": 2830,
+            "nameAr": "مواد بناء",
+            "nameFr": "Matériaux de construction",
+            "name": "Building site materials"
+        },
+        {
+            "cdOrd": 39,
+            "cd": "109",
+            "nameKo": "Pharmaceutical products",
+            "Id": 2831,
+            "nameAr": "مواد صيدلية",
+            "nameFr": "Produits pharmaceutiques",
+            "name": "Pharmaceutical products"
+        },
+        {
+            "cdOrd": 40,
+            "cd": "110",
+            "nameKo": "Others supplies",
+            "Id": 2832,
+            "nameAr": "معدات أخرى",
+            "nameFr": "Autres Fournitures",
+            "name": "Others supplies"
+        },
+        {
+            "cdOrd": 41,
+            "cd": "111",
+            "nameKo": "Equipments",
+            "Id": 2833,
+            "nameAr": "مواد",
+            "nameFr": "Matériel",
+            "name": "Equipments"
+        },
+        {
+            "cdOrd": 42,
+            "cd": "112",
+            "nameKo": "Didactic equipments",
+            "Id": 2834,
+            "nameAr": "معدات تعليمية",
+            "nameFr": "Matériels didactiques",
+            "name": "Didactic equipments"
+        },
+        {
+            "cdOrd": 43,
+            "cd": "113",
+            "nameKo": "Research equipments",
+            "Id": 2835,
+            "nameAr": "معدات بحث",
+            "nameFr": "Matériels de recherche",
+            "name": "Research equipments"
+        },
+        {
+            "cdOrd": 44,
+            "cd": "114",
+            "nameKo": "Scientific equipments",
+            "Id": 2836,
+            "nameAr": "معدات علمية",
+            "nameFr": "Matériels scientifiques",
+            "name": "Scientific equipments"
+        },
+        {
+            "cdOrd": 45,
+            "cd": "115",
+            "nameKo": "Computer equipments",
+            "Id": 2837,
+            "nameAr": "معدات إعلامية",
+            "nameFr": "Materiels informatiques",
+            "name": "Computer equipments"
+        },
+        {
+            "cdOrd": 46,
+            "cd": "116",
+            "nameKo": "Networking equipments",
+            "Id": 2838,
+            "nameAr": "تجهيزات الربط والإتصال",
+            "nameFr": "Equipements de télécommunication",
+            "name": "Networking equipments"
+        },
+        {
+            "cdOrd": 47,
+            "cd": "117",
+            "nameKo": "Electronic equipments",
+            "Id": 2839,
+            "nameAr": "تجهيزات الربط والإتصال",
+            "nameFr": "Equipements électroniques",
+            "name": "Electronic equipments"
+        },
+        {
+            "cdOrd": 48,
+            "cd": "118",
+            "nameKo": "Hydromecanic equipments",
+            "Id": 2840,
+            "nameAr": "تجهيزات هيدروميكانيكية",
+            "nameFr": "Equipements hydromécaniques",
+            "name": "Hydromecanic equipments"
+        },
+        {
+            "cdOrd": 49,
+            "cd": "119",
+            "nameKo": "furniture",
+            "Id": 2841,
+            "nameAr": "منقول",
+            "nameFr": "Fourniture des bureaux",
+            "name": "furniture"
+        },
+        {
+            "cdOrd": 50,
+            "cd": "120",
+            "nameKo": "Offices Equipments",
+            "Id": 2842,
+            "nameAr": "مواد مكتبية",
+            "nameFr": "Matériel de bureau",
+            "name": "Offices Equipments"
+        },
+        {
+            "cdOrd": 51,
+            "cd": "121",
+            "nameKo": "Medical equipments",
+            "Id": 2843,
+            "nameAr": "معدات طبية",
+            "nameFr": "Matériel medical",
+            "name": "Medical equipments"
+        },
+        {
+            "cdOrd": 52,
+            "cd": "122",
+            "nameKo": "Agricultural supplies",
+            "Id": 2844,
+            "nameAr": "معدات فلاحية",
+            "nameFr": "Matériel agricole",
+            "name": "Agricultural supplies"
+        },
+        {
+            "cdOrd": 53,
+            "cd": "123",
+            "nameKo": "Driving equipments",
+            "Id": 2845,
+            "nameAr": "معدات دارجة",
+            "nameFr": "Matériels roulants",
+            "name": "Driving equipments"
+        },
+        {
+            "cdOrd": 54,
+            "cd": "124",
+            "nameKo": "Materiels Electriques",
+            "Id": 2846,
+            "nameAr": "معدات كهربائية",
+            "nameFr": "Equipements électriques",
+            "name": "Materiels Electriques"
+        },
+        {
+            "cdOrd": 55,
+            "cd": "125",
+            "nameKo": "Hydrolic equipments",
+            "Id": 2847,
+            "nameAr": "معدات هيدرولوجية",
+            "nameFr": "Matériels Hydrauliques",
+            "name": "Hydrolic equipments"
+        },
+        {
+            "cdOrd": 56,
+            "cd": "126",
+            "nameKo": "Reprography equipments",
+            "Id": 2848,
+            "nameAr": "معدات نسخ",
+            "nameFr": "Matériels de reprographie",
+            "name": "Reprography equipments"
+        },
+        {
+            "cdOrd": 57,
+            "cd": "127",
+            "nameKo": "Others equipments",
+            "Id": 2849,
+            "nameAr": "معدات أخرى",
+            "nameFr": "Autres matériels",
+            "name": "Others equipments"
+        },
+        {
+            "cdOrd": 58,
+            "cd": "128",
+            "nameKo": "Roads",
+            "Id": 2850,
+            "nameAr": "طرقات",
+            "nameFr": "Routes",
+            "name": "Roads"
+        }
+    ],
+    "commandDetailsForServices": [
+        {
+            "cdOrd": 59,
+            "cd": "501",
+            "nameKo": "Services",
+            "Id": 2881,
+            "nameAr": "خدمات",
+            "nameFr": "Services",
+            "name": "Services"
+        },
+        {
+            "cdOrd": 60,
+            "cd": "502",
+            "nameKo": "Gardens maintenance",
+            "Id": 2882,
+            "nameAr": "صيانة المناطق الخضراء",
+            "nameFr": "Entretien espace vert",
+            "name": "Gardens maintenance"
+        },
+        {
+            "cdOrd": 61,
+            "cd": "503",
+            "nameKo": "Maintenance",
+            "Id": 2883,
+            "nameAr": "صيانة ",
+            "nameFr": "Maintenance",
+            "name": "Maintenance"
+        },
+        {
+            "cdOrd": 62,
+            "cd": "504",
+            "nameKo": "Transport",
+            "Id": 2884,
+            "nameAr": "نقل",
+            "nameFr": "Transport",
+            "name": "Transport"
+        },
+        {
+            "cdOrd": 63,
+            "cd": "505",
+            "nameKo": "Guardianship",
+            "Id": 2885,
+            "nameAr": "حراسة",
+            "nameFr": "Gardiennage",
+            "name": "Guardianship"
+        },
+        {
+            "cdOrd": 64,
+            "cd": "506",
+            "nameKo": "Cleaning",
+            "Id": 2886,
+            "nameAr": "تنظيف",
+            "nameFr": "Nettoyage",
+            "name": "Cleaning"
+        },
+        {
+            "cdOrd": 65,
+            "cd": "507",
+            "nameKo": "Others services",
+            "Id": 2887,
+            "nameAr": "خدمات أخرى",
+            "nameFr": "Autres services",
+            "name": "Others services"
+        }
+    ],
+    "commandDetailsForEtude": [
+        {
+            "cdOrd": 66,
+            "cd": "701",
+            "nameKo": "Study",
+            "Id": 2888,
+            "nameAr": "دراسات",
+            "nameFr": "Etudes",
+            "name": "Study"
+        },
+        {
+            "cdOrd": 67,
+            "cd": "702",
+            "nameKo": "Impact studies",
+            "Id": 2889,
+            "nameAr": "دراسة المؤثرات",
+            "nameFr": "Etudes d\u2019impact",
+            "name": "Impact studies"
+        },
+        {
+            "cdOrd": 68,
+            "cd": "703",
+            "nameKo": "Social and economic studies",
+            "Id": 2890,
+            "nameAr": "دراسات إقتصادية وإجتماعية",
+            "nameFr": "Etudes socio-économiques",
+            "name": "Social and economic studies"
+        },
+        {
+            "cdOrd": 69,
+            "cd": "704",
+            "nameKo": "Methods studies",
+            "Id": 2891,
+            "nameAr": "دراسات منهجية",
+            "nameFr": "Etudes de méthodologie",
+            "name": "Methods studies"
+        },
+        {
+            "cdOrd": 70,
+            "cd": "705",
+            "nameKo": "Computer consulting",
+            "Id": 2892,
+            "nameAr": "إستشارات إعلامية",
+            "nameFr": "Consulting informatique",
+            "name": "Computer consulting"
+        },
+        {
+            "cdOrd": 71,
+            "cd": "706",
+            "nameKo": "Engeneering consulting",
+            "Id": 2893,
+            "nameAr": "إستشارات هندسية",
+            "nameFr": "Consulting en ingénierie ",
+            "name": "Engeneering consulting"
+        },
+        {
+            "cdOrd": 72,
+            "cd": "707",
+            "nameKo": "Industrial and sectorial studies",
+            "Id": 2894,
+            "nameAr": "دراسات قطاعية وصناعية",
+            "nameFr": "Etudes sectorielles et industrielles",
+            "name": "Industrial and sectorial studies"
+        },
+        {
+            "cdOrd": 73,
+            "cd": "708",
+            "nameKo": "Legal consulting",
+            "Id": 2895,
+            "nameAr": "الإستشارة والمساعدة القانونية",
+            "nameFr": "Consultation et assistance juridique",
+            "name": "Legal consulting"
+        },
+        {
+            "cdOrd": 74,
+            "cd": "709",
+            "nameKo": "Literary and artistic activities",
+            "Id": 2896,
+            "nameAr": "نشاط أدبي وفني",
+            "nameFr": "Activite littéraire et artistique",
+            "name": "Literary and artistic activities"
+        },
+        {
+            "cdOrd": 75,
+            "cd": "710",
+            "nameKo": "Landscape arrangement",
+            "Id": 2897,
+            "nameAr": "تهيئة المناطق الخضراء",
+            "nameFr": "Aménagement paysager",
+            "name": "Landscape arrangement"
+        },
+        {
+            "cdOrd": 76,
+            "cd": "711",
+            "nameKo": "Control and technical assistance",
+            "Id": 2898,
+            "nameAr": "المراقبة والمساعدة الفنية",
+            "nameFr": "Contrôle et assistance technique",
+            "name": "Control and technical assistance"
+        },
+        {
+            "cdOrd": 77,
+            "cd": "712",
+            "nameKo": "Training",
+            "Id": 2899,
+            "nameAr": "تكوين",
+            "nameFr": "Formation",
+            "name": "Training"
+        },
+        {
+            "cdOrd": 78,
+            "cd": "713",
+            "nameKo": "Others studies",
+            "Id": 2900,
+            "nameAr": "دراسات أخرى",
+            "nameFr": "Autres etudes",
+            "name": "Others studies"
+        }
+    ]
+}

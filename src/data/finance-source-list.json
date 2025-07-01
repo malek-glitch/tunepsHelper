@@ -1,0 +1,177 @@
+[
+    {
+        "cdOrd": 1,
+        "cd": "01",
+        "coCommonCdId": 2401,
+        "cdNmAr": "الوكالة الفرنسية للتنمية",
+        "cdNmFr": "Agence Française de Développement",
+        "cdNm": "French Development Agency"
+    },
+    {
+        "cdOrd": 2,
+        "cd": "02",
+        "coCommonCdId": 2402,
+        "cdNmAr": "Swedish Cooperation  Agency",
+        "cdNmFr": "Swedish Cooperation  Agency",
+        "cdNm": "Swedish Cooperation  Agency"
+    },
+    {
+        "cdOrd": 3,
+        "cd": "03",
+        "coCommonCdId": 2403,
+        "cdNmAr": "البنك الإفريقي للتنمية",
+        "cdNmFr": "Banque Africaine de Développement",
+        "cdNm": "African Development Bank"
+    },
+    {
+        "cdOrd": 4,
+        "cd": "04",
+        "coCommonCdId": 2404,
+        "cdNmAr": "البنك الأروبي للإستثمار",
+        "cdNmFr": "Banque Européenne d'Investissement",
+        "cdNm": "European Development Bank"
+    },
+    {
+        "cdOrd": 5,
+        "cd": "05",
+        "coCommonCdId": 2405,
+        "cdNmAr": "البنك الإسلامي للتنمية",
+        "cdNmFr": "Banque Islamique de Développement",
+        "cdNm": "Islamic Bank"
+    },
+    {
+        "cdOrd": 6,
+        "cd": "06",
+        "coCommonCdId": 2406,
+        "cdNmAr": "البنك الدولي",
+        "cdNmFr": "Banque Mondiale",
+        "cdNm": "World Bank"
+    },
+    {
+        "cdOrd": 7,
+        "cd": "07",
+        "coCommonCdId": 2407,
+        "cdNmAr": "تمويل ذاتي",
+        "cdNmFr": "Budget ",
+        "cdNm": "Budget"
+    },
+    {
+        "cdOrd": 8,
+        "cd": "08",
+        "coCommonCdId": 2408,
+        "cdNmAr": "طلب تمويل",
+        "cdNmFr": "Demande de financement",
+        "cdNm": "Financing request"
+    },
+    {
+        "cdOrd": 9,
+        "cd": "09",
+        "coCommonCdId": 2409,
+        "cdNmAr": "هبة",
+        "cdNmFr": "Don",
+        "cdNm": "Donation"
+    },
+    {
+        "cdOrd": 10,
+        "cd": "10",
+        "coCommonCdId": 2410,
+        "cdNmAr": "الصندوق الإسباني للتنمية",
+        "cdNmFr": "Fonds Espagnole de Dévelopement",
+        "cdNm": "Spanish Development Funds"
+    },
+    {
+        "cdOrd": 11,
+        "cd": "11",
+        "coCommonCdId": 2411,
+        "cdNmAr": "الصندوق العربي للإنماء الإقتصادي والإجتماعي",
+        "cdNmFr": "FADES",
+        "cdNm": "Arab Development Funds"
+    },
+    {
+        "cdOrd": 12,
+        "cd": "12",
+        "coCommonCdId": 2412,
+        "cdNmAr": "الصندوق الكويتي العربي للتنمية الإقتصادية",
+        "cdNmFr": "Fonds Koweitien pour le Développement Economique Arabe",
+        "cdNm": "Kowti Development Funds"
+    },
+    {
+        "cdOrd": 13,
+        "cd": "13",
+        "coCommonCdId": 2413,
+        "cdNmAr": "الصندوق السعودي للتنمية",
+        "cdNmFr": "Fonds saudien de développement ",
+        "cdNm": "Saudi Development Funds"
+    },
+    {
+        "cdOrd": 14,
+        "cd": "14",
+        "coCommonCdId": 2414,
+        "cdNmAr": "الوكالة اليابانية للتعاون الدولي",
+        "cdNmFr": "JICA",
+        "cdNm": "Japaneese Bank"
+    },
+    {
+        "cdOrd": 15,
+        "cd": "15",
+        "coCommonCdId": 2415,
+        "cdNmAr": "البنك الألماني للتنمية",
+        "cdNmFr": "KFW",
+        "cdNm": "German Development Bank"
+    },
+    {
+        "cdOrd": 16,
+        "cd": "16",
+        "coCommonCdId": 2416,
+        "cdNmFr": "Banque Scandinave ",
+        "cdNm": "Scandinavian Bank"
+    },
+    {
+        "cdOrd": 17,
+        "cd": "17",
+        "coCommonCdId": 2417,
+        "cdNmAr": "منظمة الدول المصدرة للنفط",
+        "cdNmFr": "OPEP",
+        "cdNm": "OPEC"
+    },
+    {
+        "cdOrd": 18,
+        "cd": "18",
+        "coCommonCdId": 2418,
+        "cdNmAr": "الإتحاد الأروبي",
+        "cdNmFr": "Union Européenne",
+        "cdNm": "European Union"
+    },
+    {
+        "cdOrd": 19,
+        "cd": "20",
+        "coCommonCdId": 2420,
+        "cdNmAr": "تمويل ذاتي",
+        "cdNmFr": "fonds propres",
+        "cdNm": "Self financing"
+    },
+    {
+        "cdOrd": 20,
+        "cd": "21",
+        "coCommonCdId": 2421,
+        "cdNmAr": "بنك تونسي",
+        "cdNmFr": "Banque tunisienne",
+        "cdNm": "Tunisian bank loans"
+    },
+    {
+        "cdOrd": 21,
+        "cd": "22",
+        "coCommonCdId": 2422,
+        "cdNmAr": "صندوق تنمية المواصلات وتكنولوجيا المعلومات والاتصال",
+        "cdNmFr": "Fond de développement des communications, des technologies de l\u2019information et de la télécommunication ",
+        "cdNm": "Communications Development Fund, of information technology and telecommunications"
+    },
+    {
+        "cdOrd": 22,
+        "cd": "19",
+        "coCommonCdId": 2419,
+        "cdNmAr": "أخرى",
+        "cdNmFr": "Autres",
+        "cdNm": "Others"
+    }
+]
