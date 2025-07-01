@@ -23,7 +23,7 @@
 			{#if user.picture}
 				<img
 					src={user.picture}
-					alt="Profile picture"
+					alt="Profile picture of {user.username}"
 					class="w-24 h-24 rounded-full object-cover border-4 border-blue-50"
 				/>
 			{:else}
