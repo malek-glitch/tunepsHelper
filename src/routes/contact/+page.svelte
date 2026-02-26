@@ -1,263 +1,214 @@
 <script>
-  let nom = '';
-  let email = '';
-  let message = '';
-  let entreprise = '';
-  let typeProjet = '';
-  let budget = '';
+  let selectedSubject = $state();
 </script>
 
-<div class="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-  <!-- Bannière Hero -->
-  <div class="relative bg-gradient-to-r from-blue-600 to-blue-800 text-white py-24 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-      <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-        Solutions Logicielles Sur Mesure pour Votre Entreprise
-      </h1>
-      <p class="text-xl mb-8 opacity-90 max-w-3xl mx-auto">
-        Notre équipe d'experts transforme vos défis métiers en solutions digitales performantes
+<!-- Contact Page Section -->
+<section class="py-16 bg-blue-950">
+  <div class="container mx-auto px-4 max-w-7xl">
+    <!-- Header Section -->
+    <div class="text-center mb-16">
+      <h2 class="mb-4 text-4xl md:text-5xl font-bold text-gray-900 dark:text-white">
+        <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300">Contactez Notre Équipe</span>
+      </h2>
+      <br>
+
+
+      <p class="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300" dir="rtl">
+        عندك سؤال؟ عندك فكرة مشروع؟ ولا تحبّ برنامج معمول خصيصاً ليك؟
+        <br>
+        فريق خبرائنا جاهز لمرافقتك.
       </p>
-      <div class="flex justify-center space-x-4">
-        <a href="#contact" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors">
-          Demander un Devis
-        </a>
+      <br>
+      <p class="max-w-2xl mx-auto text-lg text-gray-600 dark:text-gray-300">
+        Une question sur Tuneps Helper ? Un projet en tête ? ou bien tu besoin d'un software sur mesure ?
+        Notre équipe d'experts est prête à vous accompagner.
+      </p>
+
+    </div>
+
+    <!-- Contact Cards Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+      <!-- Email Card -->
+      <div class="bg-white dark:bg-blue-900 rounded-xl shadow-lg p-6 transition-all hover:shadow-xl hover:-translate-y-1 border border-blue-100 dark:border-blue-800">
+        <div class="w-14 h-14 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center mb-4 mx-auto">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-center text-gray-800 dark:text-white mb-2">Email</h3>
+        <p class="text-center">
+          <a href="mailto:malekgharyani19@gmail.com" class="text-blue-600 dark:text-blue-300 hover:underline hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+            malekgharyani19@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <!-- Phone Card -->
+      <div class="bg-white dark:bg-blue-900 rounded-xl shadow-lg p-6 transition-all hover:shadow-xl hover:-translate-y-1 border border-blue-100 dark:border-blue-800">
+        <div class="w-14 h-14 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center mb-4 mx-auto">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-center text-gray-800 dark:text-white mb-2">Téléphone</h3>
+        <p class="text-center">
+          <a href="tel:+21650649871" class="text-blue-600 dark:text-blue-300 hover:underline hover:text-blue-800 dark:hover:text-blue-200 transition-colors">
+            +216 50 649 871
+          </a>
+        </p>
+      </div>
+
+      <!-- Address Card -->
+      <div class="bg-white dark:bg-blue-900 rounded-xl shadow-lg p-6 transition-all hover:shadow-xl hover:-translate-y-1 border border-blue-100 dark:border-blue-800">
+        <div class="w-14 h-14 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center mb-4 mx-auto">
+          <svg class="w-6 h-6 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-semibold text-center text-gray-800 dark:text-white mb-2">Adresse</h3>
+        <p class="text-center text-gray-600 dark:text-gray-300">
+          Centre Urbain Nord BP, Tunis 1080
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+      <!-- Expertise Section -->
+      <div class="bg-white dark:bg-blue-900 rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-blue-800">
+        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300">Notre Expertise</span>
+        </h3>
+
+        <p class="text-gray-600 dark:text-gray-300 mb-8 text-lg leading-relaxed">
+          Tuneps Helper est développé par une équipe d'ingénieurs tunisiens passionnés, combinant expertise technique et compréhension des besoins locaux pour créer des solutions logicielles performantes et adaptées.
+        </p>
+
+        <div class="space-y-6">
+          <!-- Expertise Item 1 -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Systèmes ERP</h4>
+              <p class="text-gray-600 dark:text-gray-400">Solutions intégrées pour optimiser tous les aspects de votre gestion d'entreprise.</p>
+            </div>
+          </div>
+
+          <!-- Expertise Item 2 -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Gestion de Stock</h4>
+              <p class="text-gray-600 dark:text-gray-400">Suivi précis et automatisé de vos inventaires avec analyses avancées.</p>
+            </div>
+          </div>
+
+          <!-- Expertise Item 3 -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Facturation</h4>
+              <p class="text-gray-600 dark:text-gray-400">Solutions personnalisées pour simplifier et automatiser votre facturation.</p>
+            </div>
+          </div>
+
+          <!-- Expertise Item 4 -->
+          <div class="flex gap-4">
+            <div class="flex-shrink-0 mt-1">
+              <div class="w-10 h-10 bg-blue-100 dark:bg-blue-800 rounded-full flex items-center justify-center">
+                <svg class="w-5 h-5 text-blue-600 dark:text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-gray-800 dark:text-white">Applications Web/Mobile</h4>
+              <p class="text-gray-600 dark:text-gray-400">Développement sur mesure de plateformes modernes et performantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 p-4 bg-blue-50 dark:bg-blue-800/30 rounded-lg border border-blue-100 dark:border-blue-700">
+          <p class="text-blue-800 dark:text-blue-200 text-sm md:text-base">
+            💡 Besoin d'une solution sur mesure ? Contactez-nous pour une consultation gratuite et sans engagement.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contact Form Section -->
+      <div class="bg-white dark:bg-blue-900 rounded-2xl shadow-xl p-8 border border-gray-100 dark:border-blue-800">
+        <h3 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-6">
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-blue-400 dark:from-blue-400 dark:to-blue-300">Envoyez-nous un message</span>
+        </h3>
+
+        <form action="https://formspree.io/f/manjgjje" method="POST" class="space-y-6">
+          <!-- Name Field -->
+          <div>
+            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Votre Nom <span class="text-red-500">*</span></label>
+            <input type="text" id="name" name="name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-800/50 dark:text-white transition-all" placeholder="Votre nom complet">
+          </div>
+
+          <!-- Email Field -->
+          <div>
+            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Votre Email <span class="text-red-500">*</span></label>
+            <input type="email" id="email" name="email" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-800/50 dark:text-white transition-all" placeholder="nom@domaine.com">
+          </div>
+
+          <!-- Phone Field -->
+          <div>
+            <label for="phone" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Téléphone <span class="text-red-500">*</span></label>
+            <input type="tel"   pattern="[0-9]{8}" id="phone" name="phone" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-800/50 dark:text-white transition-all" placeholder="e.g. 50 649 871">
+          </div>
+
+          <!-- Subject Field -->
+          <div>
+            <label for="subject" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Sujet</label>
+            <select id="subject" bind:value={selectedSubject}  class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-800/50 dark:text-white transition-all">
+              <option value="" selected disabled>Choisissez un sujet</option>
+              <option value="support">Support Technique</option>
+              <option value="partnership">Partenariat</option>
+              <option value="project">Demande de Projet</option>
+              <option value="other">Autres</option>
+            </select>
+          </div>
+          <input type="text" name="subject-field" value={selectedSubject} hidden>
+
+          <!-- Message Field -->
+          <div>
+            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Votre Message <span class="text-red-500">*</span></label>
+            <textarea id="message" name="message" rows="5" required class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-blue-700 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:bg-blue-800/50 dark:text-white transition-all" placeholder="Décrivez votre demande en détail..."></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button type="submit" class="w-full py-3 px-6 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white font-medium rounded-lg shadow-md hover:shadow-lg transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:from-blue-500 dark:to-blue-400 dark:hover:from-blue-600 dark:hover:to-blue-500">
+              Envoyer le Message
+              <svg class="w-4 h-4 inline ml-2 -mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
-
-  <!-- Valeurs -->
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="text-center mb-20">
-      <h2 class="text-3xl font-bold text-gray-900 mb-4">Notre Expertise Technique</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
-        <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-blue-100">
-          <div class="text-blue-600 mb-4">
-            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold mb-2">Développement Full-Stack</h3>
-          <p class="text-gray-600">Architectures modernes (Microservices, API REST, Cloud)</p>
-        </div>
-
-        <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-blue-100">
-          <div class="text-blue-600 mb-4">
-            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold mb-2">Solutions Sectorielles</h3>
-          <p class="text-gray-600">Expérience métier dans divers secteurs d'activité</p>
-        </div>
-
-        <div class="bg-white p-8 rounded-xl shadow-lg hover:shadow-xl transition-shadow border border-blue-100">
-          <div class="text-blue-600 mb-4">
-            <svg class="w-16 h-16 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold mb-2">Technologies Modernes</h3>
-          <p class="text-gray-600">React, Node.js, Python, IA/ML, IoT, Blockchain</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Domaines d'Intervention -->
-    <div class="bg-white rounded-2xl shadow-2xl p-10 mb-20 border border-blue-100">
-      <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Nous Développons Pour Vous</h2>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
-        <div class="space-y-6">
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 mt-2">
-              <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Systèmes de Gestion</h3>
-              <ul class="list-disc pl-6 text-gray-600 space-y-2 mt-2">
-                <li>ERP sur mesure</li>
-                <li>Logiciels de gestion commerciale</li>
-                <li>Solutions RH et paie</li>
-                <li>CRM sectoriels</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 mt-2">
-              <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Optimisation Industrielle</h3>
-              <ul class="list-disc pl-6 text-gray-600 space-y-2 mt-2">
-                <li>Gestion de production (MES)</li>
-                <li>Suivi de maintenance (CMMS)</li>
-                <li>Automatisation de processus</li>
-                <li>Solutions IoT industrielles</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <div class="space-y-6">
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 mt-2">
-              <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Solutions Sectorielles</h3>
-              <ul class="list-disc pl-6 text-gray-600 space-y-2 mt-2">
-                <li>Santé : Dossier Médical Électronique</li>
-                <li>Logistique : Optimisation de flux</li>
-                <li>Banque : Applications Fintech</li>
-                <li>Éducation : LMS personnalisés</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="flex items-start space-x-4">
-            <div class="flex-shrink-0 mt-2">
-              <div class="w-3 h-3 bg-blue-600 rounded-full"></div>
-            </div>
-            <div>
-              <h3 class="text-xl font-semibold">Innovation Technologique</h3>
-              <ul class="list-disc pl-6 text-gray-600 space-y-2 mt-2">
-                <li>Applications mobiles cross-platform</li>
-                <li>Solutions cloud sécurisées</li>
-                <li>Tableaux de bord analytiques</li>
-                <li>Intégration de systèmes legacy</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Processus -->
-    <div class="bg-blue-50 rounded-2xl p-10 mb-20">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">Notre Méthodologie</h2>
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="text-center">
-          <div class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">1</div>
-          <h3 class="font-semibold mb-2">Analyse des Besoins</h3>
-          <p class="text-sm text-gray-600">Audit métier et spécifications techniques</p>
-        </div>
-        <div class="text-center">
-          <div class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">2</div>
-          <h3 class="font-semibold mb-2">Conception UX/UI</h3>
-          <p class="text-sm text-gray-600">Maquettes interactives et validation</p>
-        </div>
-        <div class="text-center">
-          <div class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">3</div>
-          <h3 class="font-semibold mb-2">Développement Agile</h3>
-          <p class="text-sm text-gray-600">Itérations avec démonstrations régulières</p>
-        </div>
-        <div class="text-center">
-          <div class="bg-blue-600 text-white w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">4</div>
-          <h3 class="font-semibold mb-2">Déploiement & Support</h3>
-          <p class="text-sm text-gray-600">Formation et maintenance évolutive</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Formulaire de Contact -->
-    <div id="contact" class="bg-white rounded-2xl shadow-2xl p-10 mb-20 border border-blue-100">
-      <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Parlez-Nous de Votre Projet</h2>
-      <form class="space-y-8 max-w-2xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Nom Complet</label>
-            <input type="text" bind:value={nom}
-                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Email Professionnel</label>
-            <input type="email" bind:value={email}
-                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">Entreprise</label>
-          <input type="text" bind:value={entreprise}
-                 class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Type de Projet</label>
-            <select bind:value={typeProjet}
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-              <option value="">Sélectionnez un type</option>
-              <option>Application Web Métier</option>
-              <option>Solution Mobile</option>
-              <option>Automatisation de Processus</option>
-              <option>Business Intelligence</option>
-              <option>Autre</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Budget Estimé</label>
-            <select bind:value={budget}
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
-              <option value="">Sélectionnez une fourchette</option>
-              <option>10 000 € - 25 000 €</option>
-              <option>25 000 € - 50 000 €</option>
-              <option>50 000 € - 100 000 €</option>
-              <option>+100 000 €</option>
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-gray-700 mb-2">Décrivez Votre Projet</label>
-          <textarea bind:value={message} rows="6"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    placeholder="Décrivez vos objectifs, contraintes techniques et besoins spécifiques..."></textarea>
-        </div>
-
-        <div class="flex items-center">
-          <input type="checkbox" id="newsletter"
-                 class="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded">
-          <label for="newsletter" class="ml-2 text-sm text-gray-600">
-            Recevoir les actualités technologiques mensuelles
-          </label>
-        </div>
-
-        <button type="submit"
-                class="w-full bg-blue-600 text-white py-4 px-6 rounded-lg hover:bg-blue-700 transition-colors font-semibold text-lg">
-          Envoyer la Demande
-        </button>
-      </form>
-    </div>
-
-    <!-- Coordonnées -->
-    <div class="text-center mb-20">
-      <div class="bg-white rounded-2xl shadow-xl p-10 inline-block border border-blue-100">
-        <h3 class="text-2xl font-semibold mb-6">Coordonnées</h3>
-        <div class="space-y-4">
-          <div class="flex items-center justify-center space-x-2">
-            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
-            </svg>
-            <span class="text-gray-700">+216 70 123 456</span>
-          </div>
-          <div class="flex items-center justify-center space-x-2">
-            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-            <span class="text-gray-700">contact@techsolution.tn</span>
-          </div>
-          <div class="flex items-center justify-center space-x-2">
-            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span class="text-gray-700">Technopole El Ghazala, 2083 Ariana, Tunisie</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+</section>

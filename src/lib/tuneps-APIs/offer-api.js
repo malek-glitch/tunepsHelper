@@ -1,5 +1,11 @@
+/*const headers = {
+    "accept": "application/json, text/plain, *!/!*", "content-type": "application/json", "sec-fetch-mode": "no-cors",
+};*/
+
+const token = "eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySW5mbyI6eyJ1bVVzZXJJZCI6MzA0NjksInVzZXJJZCI6IkcxMDAwMDAzMzgxMDAxIiwidXNlckNsIjoiZyIsIm1hc3RlckNkIjoiMTAwMDAwMzM4MSIsInN0YWZmTm0iOiJicmluaSBuYWltIiwicG9zaXRpb25ObSI6ImNoZWYgc2VydmljZSIsInN0YWZmRGVwdE5tIjoiZmluYW5jaWVyIiwibXRlbE5vIjoiMjI0NTM0MDEiLCJ0ZWxObyI6IjcxODgyMDAwIiwiZmF4Tm8iOiI3MTg4MTU1NSIsImVtYWlsIjoiYnJpbmluYWltNzhAZ21haWwuY29tIiwiZGVsRmwiOiJOIiwicmVnRHQiOjE3NDc0MDM3ODcyODcsIm1vZER0IjpudWxsLCJ0ZXN0RmwiOiJOIn0sImlkIjoiRzEwMDAwMDMzODEwMDEiLCJzdWIiOiJHMTAwMDAwMzM4MTAwMSIsImlhdCI6MTc1MzI5MDg1NCwiZXhwIjoxNzUzMzc3MjU0fQ.I6IIprhjGJusF6FUdErdFRDBtazk2lKPWg-VhFsk37kXFF7vGFc30-NIzNZ-6HIQKTv3h7WIRisnCdurjoCYZw";
 const headers = {
     "accept": "application/json, text/plain, */*", "content-type": "application/json", "sec-fetch-mode": "no-cors",
+    "authorization": `Bearer ${token}`
 };
 const searchRequestBodyTemplate = {
     "listSort": [],
@@ -35,25 +41,37 @@ function setSearchParams(searchParams) {
     if (!searchParams) return searchRequestBodyTemplate;
     let searchRequestBody = JSON.parse(JSON.stringify(searchRequestBodyTemplate)); // to clone the template (prevent passing object by reference)
 
-    searchRequestBody.dataSearch[0].value = searchParams.consultationNumber && searchParams.consultationNumber.length > 0 ? searchParams.consultationNumber : null;
 
-    if (searchParams.orderType && searchParams.orderDetail) {
-        searchRequestBody.dataSearch[1].value = parseInt(searchParams.orderType, 10);
-        searchRequestBody.dataSearch[6].value = parseInt(searchParams.orderType, 10);
-        searchRequestBody.dataSearch[5].value = parseInt(searchParams.orderDetail, 10);
+    if (searchParams.offerName) {
+        searchRequestBody.dataSearch[1].value = searchParams.offerName;
     }
+
     if (searchParams.buyer && searchParams.buyer.length > 10) {
-        searchRequestBody.dataSearch[3].value = searchParams.buyer;
-        searchRequestBody.dataSearch[19].value = searchParams.buyer;
+        searchRequestBody.dataSearch[18].value = searchParams.buyer;
     }
-    if (searchParams.consultationName && searchParams.consultationName.length > 2) {
-        searchRequestBody.dataSearch[13].value = searchParams.consultationName;
-    }
-    if (searchParams.dtPublicationStart) searchRequestBody.dataSearch[8].value = searchParams.dtPublicationStart;
-    if (searchParams.dtPublicationEnd) searchRequestBody.dataSearch[9].value = searchParams.dtPublicationEnd;
+     if (searchParams.offerNumber) {
+         searchRequestBody.dataSearch[0].value = searchParams.offerNumber;
+     }
 
-    if (searchParams.dtReceiptStart) searchRequestBody.dataSearch[10].value = searchParams.dtReceiptStart;
-    if (searchParams.dtReceiptEnd) searchRequestBody.dataSearch[11].value = searchParams.dtReceiptEnd;
+     if (searchParams.fundingSource) {
+         searchRequestBody.dataSearch[11].value = searchParams.fundingSource;
+     }
+
+     if (searchParams.executionLocation) {
+         searchRequestBody.dataSearch[12].value = searchParams.executionLocation;
+     }
+
+     if (searchParams.onlineAO) {
+         searchRequestBody.dataSearch[15].value = searchParams.onlineAO;
+         searchRequestBody.dataSearch[17].value = searchParams.onlineAO;
+     }
+
+
+    if (searchParams.dtPublicationBefore) searchRequestBody.dataSearch[7].value = searchParams.dtPublicationBefore;
+    if (searchParams.dtPublicationAfter) searchRequestBody.dataSearch[8].value = searchParams.dtPublicationAfter;
+
+    if (searchParams.dtReceiptBefore) searchRequestBody.dataSearch[9].value = searchParams.dtReceiptBefore;
+    if (searchParams.dtReceiptAfter) searchRequestBody.dataSearch[10].value = searchParams.dtReceiptAfter;
 
     if (searchParams.paginationLimit)
         searchRequestBody.pagination.limit = searchParams.paginationLimit;
@@ -63,10 +81,10 @@ function setSearchParams(searchParams) {
 
 export async function fetchOffers(searchParams) {
 
-    let consultationUrl = "https://www.tuneps.tn/api/portail/bid/master/data";
+    let offerUrl = "https://www.tuneps.tn/api/portail/bid/master/data";
     let searchRequestBody = setSearchParams(searchParams);
 
-    const result = await fetch(consultationUrl, {
+    const result = await fetch(offerUrl, {
         method: "POST", headers: headers, body: JSON.stringify(searchRequestBody)
     })
         .then(response => response.json())
@@ -86,8 +104,8 @@ export async function fetchOffer(id, bidNo) {
     
     // Fetch the main offer data
     // 'https://www.tuneps.tn/api/portail/bid/master/88122'
-    const consultationDataUrl = `https://www.tuneps.tn/api/portail/bid/master/${id}`;
-    const dataResponse = await fetch(consultationDataUrl, {
+    const offerDataUrl = `https://www.tuneps.tn/api/portail/bid/master/${id}`;
+    const dataResponse = await fetch(offerDataUrl, {
         method: "GET", headers: headers
     })
         .then(response => response.json())
@@ -294,19 +312,69 @@ export async function fetchOffer(id, bidNo) {
 
 
 
-   /*  // Fetch the Result list of the consultation
-    // https://www.tuneps.tn/api/portail/ranking/rankLot/data?bidNo=20250401320&bidModSeq=00
-    const resultUrl = `https://www.tuneps.tn/api/portail/ranking/rankLot/data?bidNo=${bidNo}&shopModSeq=00`;
-    const resultRequestBody = {"listSort":[],"dataSearch":[],"listCol":[]}
+     // Fetch the Result list of the offer
+
+
+
+    const resultUrl = `https://www.tuneps.tn/api/acheteur/VEpBidOpenCls/lobpr?bidNo=${bidNo}&bidModSeq=00&bidCls=1`;
     const resultResponse = await fetch(resultUrl, {
-        method: "POST", headers: headers, body: JSON.stringify(resultRequestBody), credentials: "omit"
+        method: "POST", headers: headers, credentials: "omit"
     })
         .then(response => response.json())
         .then(data => {
             return data
         })
         .catch(err => console.log("Error fetching offer result: ", err));
- */
 
-    return { dataResponse, itemsResponse, filesResponse, undefined };
+/* response =
+    {
+  "code": "200",
+  "payload": [
+    {
+      "cdNmStrEn": "Normal",
+      "bizRegNo": "0045450S",
+      "bizRegNm": "STE AYADI ET CIES",
+      "ssgUnikey": "C202507151033360711D",
+      "ineligibleCd": "00",
+      "cdNmStrFr": "Retenu pour l evaluation",
+      "bidNo": "20250700007",
+      "bdRecvDtStr": "202507131426",
+      "epBidOpenResultId": 658655,
+      "taxUnikey": "T202507151033380986D",
+      "ineligibleReason": " ",
+      "cnssId": "12594337",
+      "bdRecvDt": "2025-07-13 14:26:49.0",
+      "taxId": "0045450S",
+      "bidModSeq": "00",
+      "cdNmStrAr": "مقبول",
+      "rank": 1,
+      "decAttachFileCnt": "/EDOCS/bid/dec/ATTACH/2025/07/15/20250700007-00-1_0045450S_202507131426697047.",
+      "onlineRegYn": "Y",
+      "bidCls": "1",
+      "totalBidPriceDcExch": 124479.6
+    }
+  ]
+
+}
+
+fetch("https://www.tuneps.tn/api/acheteur/VEpBidOpenCls/lobpr?bidNo=20250700007&bidModSeq=00&bidCls=1", {
+  "headers": {
+    "accept": "application/json, text/plain, ",
+    "accept-language": "fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7,ar;q=0.6",
+      "authorization": "Bearer eyJhbGciOiJIUzUxMiJ9.eyJ1c2VySW5mbyI6eyJ1bVVzZXJJZCI6MzA0NjksInVzZXJJZCI6IkcxMDAwMDAzMzgxMDAxIiwidXNlckNsIjoiZyIsIm1hc3RlckNkIjoiMTAwMDAwMzM4MSIsInN0YWZmTm0iOiJicmluaSBuYWltIiwicG9zaXRpb25ObSI6ImNoZWYgc2VydmljZSIsInN0YWZmRGVwdE5tIjoiZmluYW5jaWVyIiwibXRlbE5vIjoiMjI0NTM0MDEiLCJ0ZWxObyI6IjcxODgyMDAwIiwiZmF4Tm8iOiI3MTg4MTU1NSIsImVtYWlsIjoiYnJpbmluYWltNzhAZ21haWwuY29tIiwiZGVsRmwiOiJOIiwicmVnRHQiOjE3NDc0MDM3ODcyODcsIm1vZER0IjpudWxsLCJ0ZXN0RmwiOiJOIn0sImlkIjoiRzEwMDAwMDMzODEwMDEiLCJzdWIiOiJHMTAwMDAwMzM4MTAwMSIsImlhdCI6MTc1MzI5MDg1NCwiZXhwIjoxNzUzMzc3MjU0fQ.I6IIprhjGJusF6FUdErdFRDBtazk2lKPWg-VhFsk37kXFF7vGFc30-NIzNZ-6HIQKTv3h7WIRisnCdurjoCYZw",
+      "content-type": "application/json",
+      "sec-ch-ua": "\"Not)A;Brand\";v=\"8\", \"Chromium\";v=\"138\", \"Google Chrome\";v=\"138\"",
+      "sec-ch-ua-mobile": "?0",
+      "sec-ch-ua-platform": "\"macOS\"",
+      "sec-fetch-dest": "empty",
+      "sec-fetch-mode": "cors",
+      "sec-fetch-site": "cross-site",
+      "Referer": "http://localhost:5173/"
+},
+"body": null,
+  "method": "POST"
+});
+*/
+
+    return { dataResponse, itemsResponse, filesResponse, resultResponse };
 }

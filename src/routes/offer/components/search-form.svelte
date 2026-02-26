@@ -8,15 +8,16 @@
 
 	const { onSearchResults } = $props();
 
-	let consultationNumber = $state('');
+	let offerNumber = $state('');
 	let buyer = $state('');
+	let offerName = $state('')
 	let fundingSource = $state('');
 	let executionLocation = $state('');
 	let onlineAO = $state();
-	let dtPublicationStart = $state('');
-	let dtPublicationEnd = $state('');
-	let dtReceiptStart = $state('');
-	let dtReceiptEnd = $state('');
+	let dtPublicationBefore = $state('');
+	let dtPublicationAfter = $state('');
+	let dtReceiptBefore = $state('');
+	let dtReceiptAfter = $state('');
 
 	const filteredInstitutions = $derived(
 		institutions.filter((inst) => inst.instNm.toLowerCase().includes(buyer.toLowerCase()))
@@ -24,15 +25,16 @@
 
 	async function search() {
 		let searchParams = {
-			consultationNumber,
+			offerNumber,
 			buyer,
+			offerName,
 			fundingSource,
 			executionLocation,
 			onlineAO,
-			dtPublicationStart,
-			dtPublicationEnd,
-			dtReceiptStart,
-			dtReceiptEnd,
+			dtPublicationBefore,
+			dtPublicationAfter,
+			dtReceiptBefore,
+			dtReceiptAfter,
 			paginationLimit: pagination.limit
 		};
 
@@ -48,15 +50,16 @@
 	}
 
 	function reset() {
-		consultationNumber = '';
+		offerNumber = '';
+		offerNamec = '';
 		buyer = '';
 		fundingSource = '';
 		executionLocation = '';
 		onlineAO = false;
-		dtPublicationStart = '';
-		dtPublicationEnd = '';
-		dtReceiptStart = '';
-		dtReceiptEnd = '';
+		dtPublicationBefore = '';
+		dtPublicationAfter = '';
+		dtReceiptBefore = '';
+		dtReceiptAfter = '';
 		search();
 	}
 </script>
@@ -71,8 +74,21 @@
 				<input
 					id="consultation-number"
 					type="text"
-					bind:value={consultationNumber}
+					bind:value={offerNumber}
 					placeholder="N° A.O"
+					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+				/>
+			</div>
+
+			<div class="space-y-1">
+				<label for="consultation-number" class="block text-sm font-medium text-gray-700"
+					>Nom offer</label
+				>
+				<input
+					id="consultation-number"
+					type="text"
+					bind:value={offerName}
+					placeholder="objet ..."
 					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 				/>
 			</div>
@@ -140,7 +156,7 @@
 
 			
 
-			<div class="space-y-1">
+			<!-- <div class="space-y-1">
 				<label for="order-type" class="block text-sm font-medium text-gray-700">A.O en ligne</label
 				>
 				<select
@@ -153,52 +169,52 @@
 					<option value="2747">On/Off line</option>
 					<option value="2748">Off Line</option>
 				</select>
-			</div>
+			</div> -->
 
 			<div class="space-y-1">
-				<label for="publication-start" class="block text-sm font-medium text-gray-700"
+				<label for="publication-Before" class="block text-sm font-medium text-gray-700"
 					>Date publication (Après)</label
 				>
 				<input
-					id="publication-start"
+					id="publication-Before"
 					type="date"
-					bind:value={dtPublicationStart}
+					bind:value={dtPublicationBefore}
 					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 				/>
 			</div>
 
 			<div class="space-y-1">
-				<label for="publication-end" class="block text-sm font-medium text-gray-700"
+				<label for="publication-After" class="block text-sm font-medium text-gray-700"
 					>Date publication (Avant)</label
 				>
 				<input
-					id="publication-end"
+					id="publication-After"
 					type="date"
-					bind:value={dtPublicationEnd}
+					bind:value={dtPublicationAfter}
 					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 				/>
 			</div>
 
 			<div class="space-y-1">
-				<label for="receipt-start" class="block text-sm font-medium text-gray-700"
+				<label for="receipt-Before" class="block text-sm font-medium text-gray-700"
 					>Dernier délai réception offre (Après)</label
 				>
 				<input
-					id="receipt-start"
+					id="receipt-Before"
 					type="date"
-					bind:value={dtReceiptStart}
+					bind:value={dtReceiptBefore}
 					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 				/>
 			</div>
 
 			<div class="space-y-1">
-				<label for="receipt-end" class="block text-sm font-medium text-gray-700"
+				<label for="receipt-After" class="block text-sm font-medium text-gray-700"
 					>Dernier délai réception offre (Avant)</label
 				>
 				<input
-					id="receipt-end"
+					id="receipt-After"
 					type="date"
-					bind:value={dtReceiptEnd}
+					bind:value={dtReceiptAfter}
 					class="w-full rounded-md border border-gray-300 px-3 py-2 text-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500 focus:outline-none"
 				/>
 			</div>
@@ -206,6 +222,7 @@
 
 		<div class="mt-6 flex justify-end space-x-3">
 			<button
+				title="press Enter"
 				onclick={search}
 				class="flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700"
 			>
@@ -213,6 +230,7 @@
 				Rechercher
 			</button>
 			<button
+				title="press Escape"
 				onclick={reset}
 				class="flex items-center rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-200"
 			>
@@ -222,3 +240,15 @@
 		</div>
 	</div>
 </div>
+
+
+<svelte:window on:keydown={(e) => {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			search();
+		}
+		if (e.key === 'Escape') {
+			e.preventDefault();
+			reset();
+		}
+}} />

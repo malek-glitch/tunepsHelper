@@ -42,7 +42,7 @@
                 Date publication
               </td>
               <td class="px-4 py-3 text-sm text-gray-900">
-                {props.consultationDetails.spRecvStartDt.substring(0, 16)}
+                {props.consultationDetails.publicDt.substring(0, 16)}
               </td>
             </tr>
   

@@ -1,8 +1,13 @@
-/** @type {import('tailwindcss').Config} */
+// tailwind.config.js
 export default {
-  content: ['./src/**/*.{html,js,svelte,ts}'],
   theme: {
-    extend: {},
+    extend: {
+      colors: {
+        black: {
+          37: 'rgba(0, 0, 0, 0.37)',
+        },
+      }
+    }
   },
-  plugins: [],
-} 
+  content: ['./src/**/*.{html,js,svelte,ts}'],
+}

@@ -4,7 +4,6 @@
 	import ItemsList from './components/items-list.svelte';
 	import FilesList from './components/files-list.svelte';
 	import ReturnBack from '$lib/components/return-back.svelte';
-	import SendItemsPopup from './components/send-items-popup.svelte';
 	import OfferDetails from './components/offer-details.svelte';
 
 	import { fetchOffer } from '$lib/tuneps-APIs/offer-api';
@@ -22,7 +21,6 @@
 
 	let loading = $state(true);
 	let error = $state(null);
-	let showPopup = $state(false);
 	let showResult = $state(false); // show the result table
 
 	// when the page loads it chekes if the offer is stored in the localStorage
@@ -58,9 +56,6 @@
 </script>
 
 
-{#if showPopup}
-	<SendItemsPopup items={offerItems} closePopup={() => (showPopup = false)} />
-{/if}
 
 <div class="container mx-auto px-4 py-4">
 	<div class="mx-auto max-w-6xl">
@@ -77,10 +72,6 @@
 				{/if}
 
 				<div class="mt-4 mr-10 text-right">
-					<button
-						onclick={() => (showPopup = true)}
-						class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">Envoyer</button
-					>
 						<button
 							onclick={() => (showResult = !showResult)}
 							class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">

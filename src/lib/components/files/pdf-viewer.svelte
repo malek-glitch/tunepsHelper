@@ -1,8 +1,9 @@
 <script>
 	import { onMount } from 'svelte';
 	import * as pdfjsLib from 'pdfjs-dist';
-	import 'pdfjs-dist/build/pdf.worker.js';
+	import 'pdfjs-dist/build/pdf.worker.min.mjs?worker';
 	import CanvasPage from './canvas-page.svelte';
+	import pdfjsWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?worker';
 
 	let { fileUrl } = $props();
 	let pages = $state([]);
@@ -11,8 +12,7 @@
 	onMount(async () => {
 		let canvasEl = document.getElementById('canvas');
 		// Set worker source explicitly (not needed if using `build/pdf.worker.min.mjs`)
-		pdfjsLib.GlobalWorkerOptions.workerSrc = `https://cdnjs.cloudflare.com/ajax/libs/pdf.js/5.3.31/pdf.worker.min.js`;
-
+		pdfjsLib.GlobalWorkerOptions.workerPort = new pdfjsWorker();
 		try {
 			const loadingTask = pdfjsLib.getDocument(fileUrl);
 			const pdf = await loadingTask.promise;
@@ -40,6 +40,27 @@
 			console.error('PDF load error:', error);
 		}
 	});
+
+
+	//
+	// let { fileUrl } = $props();
+	// let pages = $state([]);
+	// let isLoading = $state(true);
+	//
+	// onMount(async () => {
+	// 		// Use local worker
+	// 		pdfjsLib.GlobalWorkerOptions.workerPort = new pdfjsWorker();
+	//
+	// 		const loadingTask = pdfjsLib.getDocument(fileUrl);
+	// 		const pdf = await loadingTask.promise;
+	//
+	// 		for (let i = 0; i < pdf.numPages; i++) {
+	// 			const page = await pdf.getPage(i + 1);
+	// 			pages.push(page);
+	// 			isLoading = false;
+	// 		}
+	// });
+
 </script>
 
 {#if isLoading}

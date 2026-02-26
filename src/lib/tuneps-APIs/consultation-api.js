@@ -3,23 +3,27 @@ const headers = {
 };
 const searchRequestBodyTemplate = {
     listSort: [],
-    dataSearch: [{ key: "shopNo", value: null, specificSearch: "upper_like" }, {
-        key: "pbkStrId", specificSearch: "equals"
-    }, { key: "bidNmAr", specificSearch: "upper_like" }, { key: "instNm", specificSearch: "equals" }, {
-        key: "bizKindStrId", specificSearch: "equals"
-    }, { key: "bizKindStrId", specificSearch: "equals" }, { key: "pbkStrId", specificSearch: "equals" }, {
-        key: "pbkStrId", specificSearch: "equals"
-    }, { key: "publicDt", specificSearch: ">=" }, { key: "publicDt", specificSearch: "<=" }, {
-        key: "spRecvEndDt", specificSearch: ">="
-    }, { key: "spRecvEndDt", specificSearch: "<=" }, { key: "financialMethodStrId", specificSearch: "=" }, {
-        key: "shopNmFr", value: "", specificSearch: "upper_like"
-    }, { key: "procedureTypeStrId", specificSearch: "=" }, {
-        key: "procedureTypeStrId", specificSearch: "="
-    }, { key: "onOffTypeStrId", specificSearch: "=" }, {
-        key: "procedureTypeStrId", specificSearch: "="
-    }, { key: "onOffTypeStrId", specificSearch: "=" }, { key: "instNm", value: null }],
+    dataSearch: [
+        { key: "shopNo", value: null, specificSearch: "upper_like" },
+        { key: "pbkStrId", specificSearch: "equals" },
+        { key: "bidNmAr", specificSearch: "upper_like" },
+        { key: "instNm", specificSearch: "equals" },
+        { key: "bizKindStrId", specificSearch: "equals" },
+        { key: "bizKindStrId", specificSearch: "equals" },
+        { key: "pbkStrId", specificSearch: "equals" },
+        { key: "pbkStrId", specificSearch: "equals"},
+        { key: "publicDt", specificSearch: ">=" }, { key: "publicDt", specificSearch: "<=" },
+        { key: "spRecvEndDt", specificSearch: ">=" },
+        { key: "spRecvEndDt", specificSearch: "<=" },
+        { key: "financialMethodStrId", specificSearch: "=" },
+        { key: "shopNmFr", value: "", specificSearch: "upper_like" },
+        { key: "procedureTypeStrId", specificSearch: "=" },
+        { key: "procedureTypeStrId", specificSearch: "=" },
+        { key: "onOffTypeStrId", specificSearch: "=" },
+        { key: "procedureTypeStrId", specificSearch: "=" },
+        { key: "onOffTypeStrId", specificSearch: "=" }, { key: "instNm", value: null }],
     listCol: [],
-    pagination: { offSet: 0, limit: 100 },
+    pagination: { offSet: 0, limit: 100 + 50},
     sort: { nameCol: "publicDt", direction: "DESC" } //sort by public date
 };
 
@@ -33,7 +37,7 @@ function setSearchParams(searchParams) {
     if (searchParams.orderType && searchParams.orderDetail) {
         searchRequestBody.dataSearch[1].value = parseInt(searchParams.orderType, 10);
         searchRequestBody.dataSearch[6].value = parseInt(searchParams.orderType, 10);
-        searchRequestBody.dataSearch[5].value = parseInt(searchParams.orderDetail, 10);
+        searchRequestBody.dataSearch[5].value = parseInt(searchParams.orderDetail,10);
     }
     if (searchParams.buyer && searchParams.buyer.length > 10) {
         searchRequestBody.dataSearch[3].value = searchParams.buyer;
@@ -49,12 +53,17 @@ function setSearchParams(searchParams) {
     if (searchParams.dtReceiptEnd) searchRequestBody.dataSearch[11].value = searchParams.dtReceiptEnd;
 
     if (searchParams.paginationLimit)
-        searchRequestBody.pagination.limit = searchParams.paginationLimit;
+        searchRequestBody.pagination.limit = searchParams.paginationLimit + 50;
 
     return searchRequestBody;
 }
 
 export async function fetchConsultations(searchParams) {
+
+    
+    const headers = {
+        "accept": "application/json, text/plain, */*", "content-type": "application/json", "sec-fetch-mode": "no-cors",
+    };
 
 
     let consultationUrl = "https://www.tuneps.tn/api/portail/vSpShopMaster/data";

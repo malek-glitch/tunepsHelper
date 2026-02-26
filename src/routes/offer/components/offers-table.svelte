@@ -63,10 +63,6 @@
 		});
 	}
 
-	function handelOfferClick(offer) {
-		window.location.href = `/offer/${offer.epBidMasterId}/${offer.bidNo}`;
-	}
-
 	function previousPage() {
 		if (currentPage > 1) currentPage--;
 	}
@@ -86,6 +82,12 @@
 	{#if !offers}
 		<!-- Skeleton Loading Animation -->
 		<div class="relative w-full overflow-hidden rounded-lg border border-gray-200">
+			<div class="absolute inset-0 bg-white opacity-75">
+				<div class="flex items-center justify-center h-full">
+					<div class="text-gray-500 p-4 bg-white rounded">Chargement...</div>
+				</div>
+			</div>
+			<!-- Table Skeleton -->
 			<div class="overflow-x-auto">
 				<table class="w-full border-collapse">
 					<thead class="rounded-lg bg-blue-100 p-2 font-bold">
@@ -140,68 +142,58 @@
 		<!-- Existing table implementation -->
 		<div class="relative w-full overflow-hidden rounded-lg border border-gray-200">
 			<div class="overflow-x-auto">
-				<table class="w-full border-collapse">
-					<thead class="rounded-lg bg-blue-100 p-2 font-bold">
-						<tr>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								N° A.O
-							</th>
-							<th scope="col" class="px-2 py-2 text-left text-xs font-bold text-gray-500">
-								Type
-							</th>
-							<th scope="col" class="px-2 py-2 text-left text-xs font-bold text-gray-500">
-								Acheteur
-							</th>
-							<th scope="col" class="px-2 py-2 text-left text-xs font-bold text-gray-500">
-								Objet A.O
-							</th>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								Date publication
-							</th>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								Date réception
-							</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-gray-200">
-						{#each paginatedOffers as offer, index}
-							<tr
-								class="{index % 2 === 0
-									? 'bg-white'
-									: 'bg-gray-50'} cursor-pointer hover:bg-gray-100"
-								onclick={() => handelOfferClick(offer)}
-							>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{offer.bidNo}
-								</td>
-								<td class="max-w-s px-2 py-2 text-sm text-gray-900">
-									{offer.internationalBidYnStrAr}
-								</td>
-								<td class="max-w-s px-2 py-2 text-sm text-gray-900">
-									{offer.bidInstNm}
-								</td>
-								<td class="max-w-s px-2 py-2 text-sm text-gray-900">
-									{offer.bidNmAr}	
-								</td>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{formatDate(offer.publicDt)}
-								</td>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{formatDate(offer.bdRecvEndDt)}
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
+				<div class="w-full text-sm">
+					<!-- Header for md+ -->
+					<!-- Header -->
+					<div
+						class="hidden md:grid md:grid-cols-[100px_1.5fr_2fr_140px_140px] gap-2 bg-blue-100 rounded-lg font-bold text-gray-500 text-xs px-2 py-2"
+					>
+						<div>N° A.O</div>
+						<div>Acheteur</div>
+						<div>Objet A.O</div>
+						<div>Date publication</div>
+						<div>Date réception</div>
+					</div>
+
+					<!-- Rows -->
+					{#each paginatedOffers as offer, index }
+						<a
+							href={`/offer/${offer.epBidMasterId}/${offer.bidNo}`}
+							class="block md:grid md:grid-cols-[100px_1.5fr_2fr_140px_140px] gap-2 px-2 py-3 transition-colors duration-200 hover:bg-gray-100 rounded-md mb-1  border-b border-gray-400  {index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}"
+						>
+							<!-- Mobile: stacked labels -->
+							<div class="md:hidden">
+								<div class="font-bold text-gray-600">N° A.O</div>
+								<div>{offer.bidNo}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-600">Acheteur</div>
+								<div>{offer.bidInstNm}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-600">Objet A.O</div>
+								<div>{offer.bidNmAr}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-600">Date publication</div>
+								<div>{formatDate(offer.publicDt)}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-600">Date réception</div>
+								<div>{formatDate(offer.bdRecvEndDt)}</div>
+							</div>
+
+							<!-- Desktop: flat layout -->
+							<div class="hidden md:block whitespace-nowrap">{offer.bidNo}</div>
+							<div class="hidden md:block">{offer.bidInstNm}</div>
+							<div class="hidden md:block">{offer.bidNmAr}</div>
+							<div class="hidden md:block whitespace-nowrap">{formatDate(offer.publicDt)}</div>
+							<div class="hidden md:block whitespace-nowrap">{formatDate(offer.bdRecvEndDt)}</div>
+
+						</a>
+					{/each}
+				</div>
+
 			</div>
 		</div>
 

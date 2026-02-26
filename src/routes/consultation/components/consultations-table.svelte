@@ -1,22 +1,18 @@
 <script>
-	import { goto } from '$app/navigation';
-	const { props } = $props();
-	import { page } from '$app/stores'
 	import { pagination } from './shared.svelte.js';
+	import { onMount } from 'svelte';
 
+	const { props } = $props();
 
-	let consultations = $derived(filterConsultations(props))
+	let consultations = $derived(props)
 
-	let pageNumberQuery = parseInt($page.url.searchParams.get('page'));
 	let totalPages = $derived(getTotalPages());
-	let currentPage = $derived(getPageNamber(pageNumberQuery));
+	let currentPage = $state(1);
+	
 
-
-	let currentUrl = $page.url.pathname;
-	console.log("currentUrl ", currentUrl)
 	const pageSizeOptions = ['50', '100', '200', '500']; // Available page size
-	const pageSize = 20;
-	let paginationLimit = $state("100"); // Default page size
+	const pageSize = 100; // Default page size
+	let paginationLimit = $state("100"); // Default pagination limit
 
 	// let paginationLimit = $state("100");
 	function getTotalPages() {
@@ -24,47 +20,10 @@
 			return Math.ceil(consultations.length / pageSize)
 		return 0
 	}
-
-	function getPageNamber(pageNumberQuery) {		
-		if (Number.isNaN(pageNumberQuery) || pageNumberQuery < 1 || pageNumberQuery > totalPages) {
-			return 1
-		} else {
-			return pageNumberQuery;
-		}
-
-	}
-
-
 	let paginatedConsultations = $derived(
 		consultations && consultations.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 	);
 
-	const filterByNames = [ "المستشفى", "Groupement de santé de base", "Hopital", "Hôpital"];
-	// const filterByObject =["طبية", "medical", "dentaire", "اسنان", "الأسنان", "طب", "الاسنان", "medic", "stomato"];
-	const filterByObject = []
-	function containsAnySubstring(str) {
-		str = str.toLowerCase();
-		for (const substring of filterByObject) {
-			if (str.includes(substring)) {
-				return true;
-			}
-		}
-		return false;
-	}
-	
-
-	function filterConsultations(consultations) {
-		if (!consultations) return consultations;
-		console.log(consultations);
-		let filteredConsultations = [];
-		for (const consultation of consultations) {
-			if (!containsAnySubstring(consultation.shopNmAr) && !containsAnySubstring(consultation.shopNmFr)) {
-				filteredConsultations.push(consultation);
-			}
-		}
-		console.log(filteredConsultations);
-		return filteredConsultations;
-	}
 
 	function formatDate(dateString) {
 		if (!dateString) return '';
@@ -78,21 +37,16 @@
 		});
 	}
 
-	function handelConsultationClick(consultation) {
-		window.location.href = `/consultation/${consultation.spShopMasterId}/${consultation.shopNo}`;
-	}
-
 	function previousPage() {
 		if (currentPage > 1) {
 			currentPage--
-			goto($page.url.origin + $page.url.pathname + '?page=' + (currentPage) + '#pagination')
 		}
 	}
 
 	function nextPage() {
 		if (currentPage < totalPages)  {
 			currentPage++
-			goto($page.url.origin + $page.url.pathname + '?page=' + (currentPage) + '#pagination')
+
 		}
 	}
 
@@ -107,6 +61,12 @@
 	{#if !consultations}
 		<!-- Skeleton Loading Animation -->
 		<div class="relative w-full overflow-hidden rounded-lg border border-gray-200">
+			<div class="absolute inset-0 bg-white opacity-75">
+				<div class="flex items-center justify-center h-full">
+					<div class="text-gray-500 p-4 bg-white rounded">Chargement...</div>
+				</div>
+			</div>
+			<!-- Table Skeleton -->
 			<div class="overflow-x-auto">
 				<table class="w-full border-collapse">
 					<thead class="rounded-lg bg-blue-100 p-2 font-bold">
@@ -161,62 +121,58 @@
 		<!-- Existing table implementation -->
 		<div class="relative w-full overflow-hidden rounded-lg border border-gray-200" >
 			<div class="overflow-x-auto">
-				<table class="w-full border-collapse">
-					<thead class="rounded-lg bg-blue-100 p-2 font-bold">
-						<tr>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								N° consultation
-							</th>
-							<th scope="col" class="px-2 py-2 text-left text-xs font-bold text-gray-500">
-								Acheteur
-							</th>
-							<th scope="col" class="px-2 py-2 text-left text-xs font-bold text-gray-500">
-								Nom consultation
-							</th>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								Date publication
-							</th>
-							<th
-								scope="col"
-								class="px-2 py-2 text-left text-xs font-bold whitespace-nowrap text-gray-500"
-							>
-								Date réception
-							</th>
-						</tr>
-					</thead>
-					<tbody class="divide-y divide-gray-200">
-						{#each paginatedConsultations as consultation, index}
-							<tr
-								class="{index % 2 === 0
-									? 'bg-white'
-									: 'bg-gray-50'} cursor-pointer hover:bg-gray-100"
-								onclick={() => handelConsultationClick(consultation)}
-							>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{consultation.shopNo}
-								</td>
-								<td class="max-w-s px-2 py-2 text-sm text-gray-900">
-									{consultation.instNm}
-								</td>
-								<td class="max-w-s px-2 py-2 text-sm text-gray-900">
-									{consultation.shopNmAr}
-								</td>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{formatDate(consultation.publicDt)}
-								</td>
-								<td class="px-2 py-2 text-sm whitespace-nowrap text-gray-900">
-									{formatDate(consultation.spRecvEndDt)}
-								</td>
-							</tr>
-						{/each}
-					</tbody>
-				</table>
+				<div class="w-full text-sm">
+					<!-- Header -->
+					<div
+						class="hidden md:grid md:grid-cols-[100px_1.5fr_2fr_140px_140px] bg-blue-100 rounded-lg font-bold text-gray-500 text-xs px-2 py-2"
+					>
+						<div>N° consultation</div>
+						<div class="mx-3"> Acheteur</div>
+						<div>Nom consultation</div>
+						<div>Date publication</div>
+						<div>Date réception</div>
+					</div>
+
+					<!-- Rows -->
+					{#each paginatedConsultations as consultation, index}
+						<a
+							href={`/consultation/${consultation.spShopMasterId}/${consultation.shopNo}`}
+							class="block md:grid md:grid-cols-[30px_100px_1.5fr_2fr_140px_140px] gap-2 px-2 py-3 transition-colors duration-200 hover:bg-gray-100 rounded-md mb-1  border-b border-gray-400  {index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}"
+						>
+							<!-- Mobile: stacked layout -->
+							<div class="md:hidden">
+								<div class="font-bold text-gray-700">N° consultation</div>
+								<div>{consultation.shopNo}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-700 px">Acheteur</div>
+								<div>{consultation.instNm}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-700">Nom consultation</div>
+								<div>{consultation.shopNmAr}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-700">Date publication</div>
+								<div>{formatDate(consultation.publicDt)}</div>
+							</div>
+							<div class="md:hidden mt-2">
+								<div class="font-bold text-gray-700">Date réception</div>
+								<div>{formatDate(consultation.spRecvEndDt)}</div>
+							</div>
+
+							<!-- Desktop: grid layout -->
+							<div class="hidden md:block whitespace-nowrap text-amber-600 m-1"> # {(currentPage - 1) * pageSize + index + 1}</div>
+							<div class="hidden md:block whitespace-nowrap">{consultation.shopNo}</div>
+							<div class="hidden md:block mx-1">{consultation.instNm}</div>
+							<div class="hidden md:block">{consultation.shopNmAr}</div>
+							<div class="hidden md:block whitespace-nowrap">{formatDate(consultation.publicDt)}</div>
+							<div class="hidden md:block whitespace-nowrap">{formatDate(consultation.spRecvEndDt)}</div>
+						</a>
+					{/each}
+				</div>
+
+
 			</div>
 		</div>
 
@@ -273,6 +229,14 @@
 		</div>
 	{/if}
 </div>
+
+<svelte:window onkeydown={(e) => {
+	if (e.key === 'ArrowLeft') {
+		previousPage();
+	} else if (e.key === 'ArrowRight') {
+		nextPage();
+	}
+}} />
 
 <style>
 	tr {

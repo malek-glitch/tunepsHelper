@@ -8,6 +8,7 @@
 
 	import { fetchConsultation } from '$lib/tuneps-APIs/consultation-api';
 	import ResultTable from './components/result-table.svelte';
+	import SupplierList from './components/supplierList.svelte';
 
 	const id = $page.url.pathname.split('/')[2];
 	const shopNo = $page.url.pathname.split('/')[3];
@@ -21,38 +22,77 @@
 	let loading = $state(true);
 	let error = $state(null);
 	let showResult = $state(false); // show the result table
-	// let showPopup = $state(false);
-	// let itemsToSend = $state([]); // items selected on the SendItemsPopup to be sent
+	let showSupplierList = $state(false)
+	let isItFavorite = $state(false);
+	
 
 	// when the page loads it chekes if the consultation is stored in the localStorage
 	//  otherwise it fetch it
-	onMount(() => {
-		let storedConsultation = window.localStorage.getItem('consultation');
+	onMount(async () => {
+    try {
+      const stored = window.localStorage.getItem('consultation');
 
-		if (storedConsultation) {
-			//check if there is a stored consultation
-			storedConsultation = JSON.parse(storedConsultation);
-			if (storedConsultation.dataResponse?.payload.shopNo === shopNo) {
-				// check if the stored consultation matches the current URL
-				consultation = storedConsultation;
-				loading = false;
-				return;
+      if (stored) {
+        const parsed = JSON.parse(stored);
+
+        // check if stored consultation matches current shopNo
+        if (parsed?.consultationInfo?.shopNo === shopNo) {
+          consultation = parsed;
+          loading = false;
+          return;
+        }
+      }
+
+      const response = await fetch(`/proxy/tuneps/consultation/${id}/${shopNo}`);
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const result = await response.json();
+      consultation = result;
+
+      window.localStorage.setItem(
+        'consultation',
+        JSON.stringify(result)
+      );
+
+    } catch (err) {
+      console.error(err);
+      error = err;
+    } finally {
+      loading = false;
+    }
+  });
+
+	function addToFavorite(shopNo) {
+		let storedConsultations = JSON.parse(window.localStorage.getItem('consultations'));
+		let storedFavoriteConsultations = window.localStorage.getItem('favoriteConsultations');
+		storedFavoriteConsultations = !storedFavoriteConsultations ? [] : JSON.parse(storedFavoriteConsultations);
+		// console.log(storedFavoriteConsultations);
+		
+		for (let i = 0; i < storedConsultations.length; i++){
+			let cons = storedConsultations[i];
+			if (cons.shopNo == shopNo){
+				storedFavoriteConsultations.push(cons);
+				break;
 			}
 		}
-		fetchConsultation(id, shopNo)
-			.then((data) => {
-				console.log('Consultation Details:', data);
-				consultation = data;
-				if (consultation)
-					window.localStorage.setItem('consultation', JSON.stringify(consultation));
-			})
-			.catch((err) => {
-				error = err;
-			})
-			.finally(() => {
-				loading = false;
-			});
-	});
+		window.localStorage.setItem('favoriteConsultations', JSON.stringify(storedFavoriteConsultations));		
+	}
+
+	function isFavoiriteContains(shopNo) {
+		let storedFavoriteConsultations = JSON.parse(window.localStorage.getItem('favoriteConsultations'));
+		console.log(storedFavoriteConsultations);
+		for (let i = 0; i < storedFavoriteConsultations.length; i++){
+			let item = storedFavoriteConsultations[i];
+		
+			if (item.shopNo === shopNo)
+				return true;
+		}
+		
+		return false;
+	}
 </script>
 
 
@@ -60,30 +100,42 @@
 	<div class="mx-auto max-w-6xl">
 		{#if consultation}
 			<div class="rounded-lg bg-white px-6 py-4 shadow-lg">
-				<ReturnBack href="/consultation/" />
+				<div class="flex flex-row ">
+					<ReturnBack  href="/consultation/" />
+					{#if  !isItFavorite}
+					<button onclick={() => addToFavorite(shopNo)} disabled={isItFavorite} type="button" class="w-full  max-w-40 text-green-700 hover:text-white border border-green-700 hover:bg-green-800 focus:ring-4 focus:outline-none focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center me-2 mb-2 dark:border-green-500 dark:text-green-500 dark:hover:text-white dark:hover:bg-green-600 dark:focus:ring-green-800">Add to Favorite</button>
+					{/if}
+				</div>
 
 				<ConsultationDetails {consultationDetails} />
 				<ItemsList items={consultationItems} />
 				<FilesList items={consultationFiles} />
 
-				{#if showResult}
-					<ResultTable resultList={consultation.resultResponse} articleList={consultationItems}  />
-				{/if}
-
+				
 				<div class="mt-4 mr-10 text-right">
-<!--					<button-->
-<!--						onclick={() => (showPopup = true)}-->
-<!--						class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">Envoyer</button-->
-<!--					>-->
+
 						<button
 							onclick={() => (showResult = !showResult)}
 							class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">
 							{showResult? 'cacher les résultats' : 'Afficher les résultats'}
 						</button>
+
+						<!-- <button
+							onclick={() => (showSupplierList = !showSupplierList)}
+							class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">
+							{showSupplierList? 'Cachet list fornisseur' : 'Afficher list Fournissuer'}
+						</button> -->
 				</div>
+
+				{#if showResult}
+					<ResultTable resultList={consultation.resultsResponse} articleList={consultationItems}  />
+				{/if}
+
+				<!-- {#if showSupplierList}
+					<SupplierList {shopNo} />
+				{/if} -->
+
 			</div>
-
-
 
 		{:else if error}
 			<div class="rounded-lg border border-red-200 bg-red-50 p-4">

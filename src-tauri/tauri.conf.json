@@ -2,10 +2,9 @@
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
   "productName": "tuneps helper",
   "version": "1.0.0",
-  "identifier": "com.tuneps.helper",
+  "identifier": "tuneps.helper",
   "build": {
     "frontendDist": "../build",
-    "devUrl": "http://localhost:4173",
     "beforeDevCommand": "yarn dev",
     "beforeBuildCommand": "yarn build"
   },
@@ -26,14 +25,30 @@
     }
   },
   "bundle": {
+    "createUpdaterArtifacts": true,
     "active": true,
     "targets": "all",
     "icon": [
       "icons/32x32.png",
-      "icons/128x128.png",
       "icons/128x128@2x.png",
-      "icons/icon.icns",
       "icons/icon.ico"
-    ]
+    ],
+    "android": {
+      "minSdkVersion": 26,
+      "versionCode": 1
+    },
+    "windows": {
+      "webviewInstallMode": {
+        "type": "offlineInstaller"
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDkzMjdGQzZGQUQ3RkFENDAKUldSQXJYK3RiL3duazBOTnpMUTFpMFpBUXNIeTl1MGdFQjFpTXR6b3VLU2hqaE5RN241aURhMHgK",
+      "endpoints": [
+        "https://github.com/malek-glitch/tunepsHelper/blob/master/latest.json"
+      ]
+    }
   }
 }

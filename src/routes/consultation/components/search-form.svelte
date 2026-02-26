@@ -2,7 +2,8 @@
 	import { institutions } from '../../../data/pubic-institutions.json';
 	import commandDetails from '../../../data/command-details-list.json';
 	import { fetchConsultations } from '$lib/tuneps-APIs/consultation-api';
-	import {pagination} from './shared.svelte.js';
+	import { pagination } from './shared.svelte.js';
+	import { json } from '@sveltejs/kit';
 
 	const { onSearchResults } = $props();
 
@@ -15,8 +16,15 @@
 	let dtPublicationEnd = $state('');
 	let dtReceiptStart = $state('');
 	let dtReceiptEnd = $state('');
+	let setCurrentDate = $state(true);
 
-	const filteredInstitutions = $derived(institutions.filter((inst) => inst.instNm.toLowerCase().includes(buyer.toLowerCase())));
+	const filteredInstitutions = $derived(
+		institutions.filter(
+			(inst) =>
+				inst.instNm.toLowerCase().includes(buyer.toLowerCase()) ||
+				inst.instNmAr.toLowerCase().includes(buyer.toLowerCase()),
+		),
+	);
 	const isOrderDetailsEnabled = $derived(!!orderType);
 	const orderDetailsOptions = $derived(
 		orderType
@@ -29,12 +37,19 @@
 						: orderType === '2394'
 							? commandDetails.commandDetailsForEtude
 							: []
-			: []
+			: [],
 	);
 
-
+	// Inside your +page.svelte
 
 	async function search() {
+		if (setCurrentDate) {
+			const d = new Date();
+			const month = d.getMonth() < 9 ? '0' + (d.getMonth() + 1) : d.getMonth() + 1;
+
+			dtReceiptStart = d.getFullYear() + '-' + month + '-' + d.getDate();
+		}
+
 		let searchParams = {
 			consultationNumber,
 			consultationName,
@@ -45,17 +60,25 @@
 			dtPublicationEnd,
 			dtReceiptStart,
 			dtReceiptEnd,
-			paginationLimit : pagination.limit,
+			paginationLimit: pagination.limit,
 		};
-		
+
 		onSearchResults(undefined); // to trigger the skeleton animation on the result-table component
 
 		try {
-			const data = await fetchConsultations(searchParams);
-			onSearchResults(data);
+			const response = await fetch('/proxy/tuneps/consultation', {
+				method: 'POST',
+				headers: {
+					'Content-Type': 'application/json',
+				},
+				body: JSON.stringify(searchParams),
+			});
+			const consultationResponse = await response.json();
+
+			onSearchResults(consultationResponse.payload.data);
 		} catch (error) {
 			console.error('Error fetching consultations:', error);
-			onSearchResults(undefined);
+			onSearchResults(null);
 		}
 	}
 
@@ -75,7 +98,7 @@
 </script>
 
 <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-	<div class="rounded-lg bg-blue-10 p-6 shadow-sm">
+	<div class="bg-blue-10 rounded-lg p-6 shadow-sm">
 		<div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
 			<div class="space-y-1">
 				<label for="consultation-number" class="block text-sm font-medium text-gray-700"
@@ -163,14 +186,14 @@
 				>
 					<option value="">Classification détaillée</option>
 					{#each orderDetailsOptions as option}
-						<option value={option.cd}>{option.nameFr}</option>
+						<option value={option.Id}>{option.nameFr}</option>
 					{/each}
 				</select>
 			</div>
 
 			<div class="space-y-1">
 				<label for="start-date" class="block text-sm font-medium text-gray-700"
-					>Date de publication(apres)</label
+					>Date de publication (Après)</label
 				>
 				<input
 					id="start-date"
@@ -182,7 +205,7 @@
 
 			<div class="space-y-1">
 				<label for="end-date" class="block text-sm font-medium text-gray-700"
-					>Date de publication(avant)</label
+					>Date de publication (Avant)</label
 				>
 				<input
 					id="end-date"
@@ -194,7 +217,7 @@
 
 			<div class="space-y-1">
 				<label for="last-deadline" class="block text-sm font-medium text-gray-700"
-					>Date de réception(apres)</label
+					>Date de réception (Après)</label
 				>
 				<input
 					id="last-deadline"
@@ -206,7 +229,7 @@
 
 			<div class="space-y-1">
 				<label for="last-deadline" class="block text-sm font-medium text-gray-700"
-					>Date de réception(avant)</label
+					>Date de réception (Avant)</label
 				>
 				<input
 					id="last-deadline"
@@ -217,20 +240,33 @@
 			</div>
 		</div>
 
-		<div class="mt-6 flex justify-end space-x-3">
+		<div
+			class="mt-8 flex justify-end space-y-4 sm:flex-row sm:items-center sm:space-y-0 sm:space-x-4"
+		>
+			<div class="flex items-center space-x-2">
+				<input
+					type="checkbox"
+					id="set-current-date"
+					bind:checked={setCurrentDate}
+					class="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+				/>
+				<label for="set-current-date" class="text-sm font-medium text-gray-700">
+					Consultation à venir
+				</label>
+			</div>
+
 			<button
 				onclick={search}
-				class="flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-200 hover:bg-blue-700"
+				class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 focus:outline-none"
 			>
-				<span class="mr-2">🔍</span>
-				Rechercher
+				🔍 <span class="ml-2">Rechercher</span>
 			</button>
+
 			<button
 				onclick={reset}
-				class="flex items-center rounded-md bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 transition-colors duration-200 hover:bg-gray-200"
+				class="inline-flex items-center rounded-lg bg-gray-100 px-4 py-2 text-sm font-semibold text-gray-700 shadow-sm transition hover:bg-gray-200 focus:ring-2 focus:ring-gray-400 focus:ring-offset-1 focus:outline-none"
 			>
-				<span class="mr-2">🔄</span>
-				Réinitialiser
+				🔄 <span class="ml-2">Réinitialiser</span>
 			</button>
 		</div>
 	</div>
