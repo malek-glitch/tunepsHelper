@@ -1,4 +1,5 @@
 import { json } from '@sveltejs/kit';
+import { tunepsFetch } from '../../utils.js';
 
 const BASE_HEADERS = {
 	accept: 'application/json, text/plain, */*',
@@ -9,7 +10,7 @@ const BASE_HEADERS = {
 async function fetchFirstJson(urls, headers, method = 'GET') {
 	for (const url of urls) {
 		try {
-			const response = await fetch(url, { method, headers });
+			const response = await tunepsFetch(url, { method, headers });
 			if (!response.ok) continue;
 			return await response.json();
 		} catch {
@@ -33,7 +34,8 @@ export async function GET({ params }) {
 				[
 					`https://www.tuneps.tn/api2/portail/bid/master/${id}`,
 					`https://www.tuneps.tn/api2/fournisseur/bid/master/${id}`,
-					`https://www.tuneps.tn/api2/fournisseur/bid/${id}`
+					`https://www.tuneps.tn/api2/fournisseur/bid/${id}`,
+					`https://www.tuneps.tn/api/portail/bid/master/${id}`
 				],
 				headers
 			),

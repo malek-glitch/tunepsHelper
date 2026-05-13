@@ -1,4 +1,11 @@
 import { json } from '@sveltejs/kit';
+// import fs from 'fs';
+// import https from 'https';
+
+// const url = 'https://www.tuneps.tn/api2/fournisseur/v3/api-docs';
+// const filePath = './fournisseur_docs.json';
+// const file = fs.createWriteStream(filePath);
+
 
 export async function POST({ params, request }) {
 	const { shopNo } = params;
@@ -23,6 +30,21 @@ export async function POST({ params, request }) {
 	});
 
 	try {
+
+	
+		// fetch('https://www.tuneps.tn/api2/acheteur/v3/api-docs', {
+		// 	method: 'GET',
+		// 	headers: headers // Ensure your headers include the Bearer token if required
+		// })
+		// .then(response => response.json()) // This is the missing step!
+		// .then(data => {
+		// 	console.log("Full API Definition Received:");
+		// 	console.log(JSON.stringify(data, null, 2)); // Prints the whole schema formatted
+		// })
+		// .catch(err => {
+		// 	console.error('Error:', err);
+		// });
+		
 		const [downloadsRes, bidsRes] = await Promise.all([
 			fetch(`https://www.tuneps.tn/api2/acheteur/vSpShopCcDownload/data/${shopNo}`, {
 				method: 'POST',

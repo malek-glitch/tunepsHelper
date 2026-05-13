@@ -19,6 +19,8 @@ export async function GET({ url, request }) {
 	}
 
 	try {
+
+		
 		const response = await fetch(tunepsUrl, {
 			method: 'GET',
 			headers: {

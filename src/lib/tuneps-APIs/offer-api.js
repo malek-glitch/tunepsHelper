@@ -1,68 +1,46 @@
 const searchRequestBodyTemplate = {
-    "listSort": [],
-    "dataSearch": 
-    [
-        { "key": "bidNo", "value": null, "specificSearch": "upper_like" },
-        { "key": "bidNmFr", "specificSearch": "upper_like" },
-        { "key": "bidNmAr", "specificSearch": "upper_like" }, 
-        { "key": "bizKindStrId", "specificSearch": "equals" }, 
-        { "key": "bizKindStrId", "specificSearch": "equals" },
-        { "key": "pbkStrId", "specificSearch": "equals" }, 
-        { "key": "pbkStrId", "specificSearch": "equals" }, 
-        { "key": "publicDt", "specificSearch": ">=" }, 
-        { "key": "publicDt", "specificSearch": "<=" }, 
-        { "key": "bdRecvEndDt", "specificSearch": ">=" }, 
-        { "key": "bdRecvEndDt", "specificSearch": "<=" }, 
-        { "key": "financialMethodStrId", "specificSearch": "=" }, 
-        { "key": "executionPlaceStrId", "specificSearch": "=" }, 
-        { "key": "procedureTypeStrId", "specificSearch": "=" }, 
-        { "key": "procedureTypeStrId", "specificSearch": "=" }, 
-        { "key": "onOffTypeStrId", "value": null, "specificSearch": "=" }, 
-        { "key": "procedureTypeStrId", "specificSearch": "=" }, 
-        { "key": "onOffTypeStrId", "value": null, "specificSearch": "=" }, 
-        { "key": "bidInstNm", "value": null, "specificSearch": "equals" }, 
-        { "key": "publicYn", "value": "Y", "specificSearch": "=" }
-    ], 
-        "listCol": [], "pagination": { "offSet": 0, "limit": 100 }, 
-        "sort": { "nameCol": "publicDt", "direction": "desc nulls last" }
+    listSort: [],
+    dataSearch: [],
+    listCol: [],
+    pagination: { offSet: 0, limit: 100 },
+    sort: { nameCol: 'publicDt', direction: 'desc nulls last' }
 };
 
 
 function setSearchParams(searchParams) {
     if (!searchParams) return searchRequestBodyTemplate;
-    let searchRequestBody = JSON.parse(JSON.stringify(searchRequestBodyTemplate)); // to clone the template (prevent passing object by reference)
+    const searchRequestBody = JSON.parse(JSON.stringify(searchRequestBodyTemplate));
 
-
+    if (searchParams.offerNumber) {
+        searchRequestBody.dataSearch.push({ key: 'bidNo', value: searchParams.offerNumber, specificSearch: 'upper_like' });
+    }
     if (searchParams.offerName) {
-        searchRequestBody.dataSearch[1].value = searchParams.offerName;
+        searchRequestBody.dataSearch.push({ key: 'bidNmFr', value: searchParams.offerName, specificSearch: 'upper_like' });
     }
-
-    if (searchParams.buyer && searchParams.buyer.length > 10) {
-        searchRequestBody.dataSearch[18].value = searchParams.buyer;
+    if (searchParams.buyer && searchParams.buyer.length > 2) {
+        searchRequestBody.dataSearch.push({ key: 'bidInstNm', value: searchParams.buyer, specificSearch: 'upper_like' });
     }
-     if (searchParams.offerNumber) {
-         searchRequestBody.dataSearch[0].value = searchParams.offerNumber;
-     }
-
-     if (searchParams.fundingSource) {
-         searchRequestBody.dataSearch[11].value = searchParams.fundingSource;
-     }
-
-     if (searchParams.executionLocation) {
-         searchRequestBody.dataSearch[12].value = searchParams.executionLocation;
-     }
-
-     if (searchParams.onlineAO) {
-         searchRequestBody.dataSearch[15].value = searchParams.onlineAO;
-         searchRequestBody.dataSearch[17].value = searchParams.onlineAO;
-     }
-
-
-    if (searchParams.dtPublicationBefore) searchRequestBody.dataSearch[7].value = searchParams.dtPublicationBefore;
-    if (searchParams.dtPublicationAfter) searchRequestBody.dataSearch[8].value = searchParams.dtPublicationAfter;
-
-    if (searchParams.dtReceiptBefore) searchRequestBody.dataSearch[9].value = searchParams.dtReceiptBefore;
-    if (searchParams.dtReceiptAfter) searchRequestBody.dataSearch[10].value = searchParams.dtReceiptAfter;
+    if (searchParams.fundingSource) {
+        searchRequestBody.dataSearch.push({ key: 'financialMethodStrId', value: searchParams.fundingSource, specificSearch: '=' });
+    }
+    if (searchParams.executionLocation) {
+        searchRequestBody.dataSearch.push({ key: 'executionPlaceStrId', value: searchParams.executionLocation, specificSearch: '=' });
+    }
+    if (searchParams.onlineAO) {
+        searchRequestBody.dataSearch.push({ key: 'onOffTypeStrId', value: searchParams.onlineAO, specificSearch: '=' });
+    }
+    if (searchParams.dtPublicationBefore) {
+        searchRequestBody.dataSearch.push({ key: 'publicDt', value: searchParams.dtPublicationBefore, specificSearch: '>=' });
+    }
+    if (searchParams.dtPublicationAfter) {
+        searchRequestBody.dataSearch.push({ key: 'publicDt', value: searchParams.dtPublicationAfter, specificSearch: '<=' });
+    }
+    if (searchParams.dtReceiptBefore) {
+        searchRequestBody.dataSearch.push({ key: 'bdRecvEndDt', value: searchParams.dtReceiptBefore, specificSearch: '>=' });
+    }
+    if (searchParams.dtReceiptAfter) {
+        searchRequestBody.dataSearch.push({ key: 'bdRecvEndDt', value: searchParams.dtReceiptAfter, specificSearch: '<=' });
+    }
 
     if (searchParams.paginationLimit)
         searchRequestBody.pagination.limit = searchParams.paginationLimit;

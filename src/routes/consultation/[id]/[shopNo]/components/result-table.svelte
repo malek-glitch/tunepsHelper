@@ -102,7 +102,7 @@
 			const response = await fetch(getResultFileUrl(item), {
 				headers: headers,
 				method: 'GET',
-				// mode: 'no-cors' // Uncomment if you need to bypass CORS, but it may not work as expected
+				mode: 'no-cors' // Uncomment if you need to bypass CORS, but it may not work as expected
 			});
 			if (!response.ok) throw new Error(`HTTP error: ${response.status}`);
 

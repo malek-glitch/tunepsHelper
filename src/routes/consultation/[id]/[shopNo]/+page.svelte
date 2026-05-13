@@ -120,20 +120,20 @@
 							{showResult? 'cacher les résultats' : 'Afficher les résultats'}
 						</button>
 
-						<!-- <button
+						<button
 							onclick={() => (showSupplierList = !showSupplierList)}
 							class="cursor-pointer rounded-md bg-blue-500 px-8 py-2 text-white">
 							{showSupplierList? 'Cachet list fornisseur' : 'Afficher list Fournissuer'}
-						</button> -->
+						</button>
 				</div>
 
 				{#if showResult}
 					<ResultTable resultList={consultation.resultsResponse} articleList={consultationItems}  />
 				{/if}
 
-				<!-- {#if showSupplierList}
+				{#if showSupplierList}
 					<SupplierList {shopNo} />
-				{/if} -->
+				{/if}
 
 			</div>
 

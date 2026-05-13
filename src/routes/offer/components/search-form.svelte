@@ -107,12 +107,12 @@
 						<div
 							class="absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md border border-gray-300 bg-white shadow-lg"
 						>
-							{#each filteredInstitutions as institution}
+							{#each filteredInstitutions as institution, index}
 								<button
 									class="w-full px-4 py-2 text-left text-sm hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
 									onclick={() => (buyer = institution.instNm)}
 								>
-									{institution.instNm}
+									{institution.instNm} #{index + 1}
 								</button>
 							{/each}
 						</div>

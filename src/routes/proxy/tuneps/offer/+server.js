@@ -1,10 +1,17 @@
 import { json } from '@sveltejs/kit';
 
-const HEADERS = {
-	accept: 'application/json, text/plain, */*',
-	'content-type': 'application/json',
-	Referer: 'https://www.tuneps.tn/fournisseur/offres'
-};
+const HEADERS =  {
+    accept: 'application/json, text/plain, */*',
+    'accept-language': 'fr-FR,fr;q=0.9,en-US;q=0.8,en;q=0.7,ar;q=0.6',
+    'content-type': 'application/json',
+    'sec-ch-ua': '"Not;A=Brand";v="99", "Google Chrome";v="139", "Chromium";v="139"',
+    'sec-ch-ua-mobile': '?0',
+    'sec-ch-ua-platform': '"macOS"',
+    'sec-fetch-dest': 'empty',
+    'sec-fetch-mode': 'cors',
+    'sec-fetch-site': 'same-origin',
+    Referer: 'https://www.tuneps.tn/',
+}
 
 export async function POST({ request }) {
 	try {

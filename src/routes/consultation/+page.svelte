@@ -43,7 +43,6 @@
 
 </script>
 
-<h1> IMED </h1>
 <SearchForm onSearchResults={handleSearchResults} />
 
 <div class="container mx-auto px-4 py-8">
